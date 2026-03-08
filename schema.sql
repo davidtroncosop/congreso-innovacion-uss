@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS registrations;
+CREATE TABLE registrations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  institution TEXT NOT NULL,
+  type TEXT NOT NULL,
+  location TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

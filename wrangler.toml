@@ -1,0 +1,12 @@
+name = "congreso-innovacion-uss"
+compatibility_date = "2024-03-05"
+pages_build_output_dir = "dist"
+
+[vars]
+GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbyw1xRBauIh2o_DfFOHBEpNrkXVB3D1OhSRmq73r39Tl8OFh5nf-yNnKEiaZSjIo6aHrA/exec"
+FROM_EMAIL = "david.troncoso@uss.cl"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "congreso-innovacion-db"
+database_id = "d17cd583-16f1-4e9f-9fe8-67efc4707a85"
