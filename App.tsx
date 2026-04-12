@@ -1,9 +1,41 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion';
-import { Mic2, BadgeCheck, Users, Trophy, Settings, Handshake, X, Rocket, GraduationCap, MousePointerClick, Lightbulb, UserRoundCheck } from 'lucide-react';
+import { motion, useScroll, useTransform, useSpring, AnimatePresence, useInView } from 'framer-motion';
+import { Mic2, BadgeCheck, Users, Trophy, Settings, Handshake, X, Check, Rocket, GraduationCap, MousePointerClick, Lightbulb, UserRoundCheck } from 'lucide-react';
 import { SPEAKERS, THEMATIC_LINES, TIMELINE } from './constants';
 import { Speaker } from './types';
+
+// Scroll reveal animation component
+interface RevealOnScrollProps {
+  children: React.ReactNode;
+  direction?: 'up' | 'down' | 'left' | 'right';
+  delay?: number;
+  className?: string;
+  key?: React.Key;
+}
+const RevealOnScroll = ({ children, direction = 'up', delay = 0, className = '' }: RevealOnScrollProps) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const directions = {
+    up: { y: 60, x: 0 },
+    down: { y: -60, x: 0 },
+    left: { x: -60, y: 0 },
+    right: { x: 60, y: 0 }
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ ...directions[direction], opacity: 0 }}
+      animate={isInView ? { x: 0, y: 0, opacity: 1 } : { ...directions[direction], opacity: 0 }}
+      transition={{ duration: 0.7, delay, ease: 'easeOut' }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
 
 // USS Brand Colors:
 // Primary:  #0A2463 (USS Deep Navy Blue)
@@ -211,8 +243,6 @@ const SpeakerModal = ({ speaker, onClose }: { speaker: Speaker, onClose: () => v
 // ─────────────────────────────────────────────
 // NAVBAR
 // ─────────────────────────────────────────────
-// NAVBAR
-// ─────────────────────────────────────────────
 const Navbar = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -220,9 +250,9 @@ const Navbar = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => voi
 
   const menuItems = [
     { name: 'Dirigido a', id: 'publico' },
+    { name: 'Desafío', id: 'desafio' },
     { name: 'Temáticas', id: 'tematicas' },
     { name: 'Actividades', id: 'actividades' },
-    { name: 'Desafío', id: 'desafio' },
     { name: 'Speakers', id: 'speakers' },
     { name: 'Registro', id: 'registro' }
   ];
@@ -267,11 +297,13 @@ const Navbar = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => voi
       }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <img src="https://cdn.uss.cl/content/uploads/2025/10/22175619/USShorizontal-tagline-ilumina-blanco.svg" alt="USS Logo" className="h-9 md:h-11" />
-            <div className="w-px h-7 bg-gray-300 hidden md:block"></div>
-            <span className="font-display font-bold text-[#0A2463] tracking-tight hidden md:block text-sm">
-              <img src="https://res.cloudinary.com/dfvfy8tqk/image/upload/v1774487408/logo-fronteras-blanco_g3eogf.svg" alt="Fronteras en Innovación" className="h-8 object-contain" />
+            <div className="w-px h-8 bg-white/30 hidden md:block"></div>
+            <span className="hidden md:block text-white font-bold text-sm tracking-tight leading-tight">
+              Congreso<br />
+              Fronteras en <span className="text-[#C5A059]">Innovación</span><br />
+              <span className="text-white/70 font-medium">2026</span>
             </span>
           </div>
 
@@ -518,21 +550,7 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
   const textOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center bg-[#040d1a] overflow-hidden">
-
-      {/* Orbs y grid sutil */}
-      <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
-        <div className="absolute top-[15%] left-[10%] w-72 h-72 bg-[#C5A059]/15 rounded-full blur-[80px] animate-pulse" style={{ animationDuration: '4s' }}></div>
-        <div className="absolute top-[60%] right-[8%] w-96 h-96 bg-[#00B4D8]/10 rounded-full blur-[100px] animate-pulse" style={{ animationDuration: '6s' }}></div>
-        <div className="absolute inset-0 opacity-[0.04]" style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)',
-          backgroundSize: '60px 60px'
-        }}></div>
-      </div>
-
-      {/* Oscurecimiento */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#040d1a]/70 via-[#040d1a]/50 to-[#040d1a] z-20"></div>
-      <div className="absolute inset-0 bg-gradient-to-r from-[#040d1a]/80 via-transparent to-[#040d1a]/40 z-20"></div>
+    <section ref={ref} className="relative min-h-screen flex items-center bg-transparent overflow-hidden">
 
       {/* Línea decorativa USS */}
       <div className="absolute top-0 left-0 right-0 h-1 z-30 uss-gradient-bar"></div>
@@ -549,20 +567,31 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
             </div>
 
             {/* Título */}
-            <h1 className="flex flex-col items-start mb-10">
+            <div className="mb-10">
+              <p className="text-lg md:text-xl text-white/70 font-medium mb-2">Congreso Internacional</p>
               <img
                 src="https://res.cloudinary.com/dfvfy8tqk/image/upload/v1774487408/logo-fronteras-blanco_g3eogf.svg"
                 alt="Fronteras en Innovación"
-                className="h-28 md:h-40 lg:h-48 object-contain"
+                className="h-28 md:h-40 lg:h-48 w-auto"
               />
-            </h1>
+            </div>
 
-            {/* Info */}
-            <div className="space-y-3 mb-12 border-l-2 border-[#C5A059]/40 pl-6">
-              <p className="text-xl md:text-2xl font-medium text-slate-300 leading-snug">
-                Facultad de Ciencias de la Rehabilitación y Calidad de Vida
-              </p>
-              <div className="flex items-center gap-3 text-[#00B4D8] font-semibold text-lg md:text-xl">
+            {/* Facultad — card con barra cyan */}
+            <div className="bg-[#1e293b]/60 backdrop-blur-md rounded-xl p-5 lg:py-5 lg:px-7 flex items-start w-full max-w-xl shadow-lg mb-10">
+              <div className="w-[3px] self-stretch min-h-[50px] bg-[#00B4D8] mr-4 lg:mr-5 rounded-full"></div>
+              <div className="flex flex-col gap-1">
+                <p className="text-lg md:text-xl text-white font-medium leading-tight">
+                  Facultad de Ciencias de la Rehabilitación y Calidad de Vida
+                </p>
+                <p className="text-lg md:text-xl text-white/60 font-medium leading-tight">
+                  Universidad San Sebastián
+                </p>
+              </div>
+            </div>
+
+            {/* Fecha */}
+            <div className="mb-12">
+              <div className="inline-flex items-center gap-3 text-[#00B4D8] font-semibold text-lg md:text-xl border border-[#00B4D8]/20 bg-[#00B4D8]/10 px-5 py-2.5 rounded-xl backdrop-blur-sm">
                 <span className="material-symbols-outlined text-xl">calendar_month</span>
                 22–23 de Octubre 2026 &nbsp;·&nbsp; Santiago, Chile
               </div>
@@ -618,7 +647,7 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
 // EVENT COUNTDOWN SECTION
 // ─────────────────────────────────────────────
 const EventCountdownSection = () => (
-  <section className="py-14 bg-transparent border-y border-white/5 relative overflow-hidden">
+  <section className="py-14 bg-[#0A2463]/60 backdrop-blur-sm border-y border-white/5 relative overflow-hidden">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
 
@@ -679,47 +708,53 @@ const Audience = () => {
   ];
 
   return (
-    <section ref={ref} id="publico" className="py-24 md:py-32 bg-transparent text-white overflow-hidden">
+    <section ref={ref} id="publico" className="py-24 md:py-32 bg-[#0A2463]/80 backdrop-blur-md text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-5 gap-16 items-center">
+        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-2">
-            <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
-              <div className="w-8 h-px bg-[#C5A059]"></div>
-              <span className="text-sm font-semibold uppercase tracking-widest">Audiencia</span>
-            </div>
-            <h2 className="text-5xl md:text-6xl font-semibold mb-8 tracking-tight leading-tight">
-              ¿A quién va<br />
-              <span className="text-[#C5A059]">dirigido?</span>
-            </h2>
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-yellow-400 font-semibold text-lg uppercase tracking-wider mb-2">Académicos de la Facultad</h3>
-                <p className="text-yellow-400/70 text-base leading-relaxed">Kinesiólogos/as · Terapeutas Ocupacionales · Fonoaudiólogos/as · Nutricionistas · licenciados en Ciencias de la Actividad Física</p>
+            <RevealOnScroll direction="left">
+              <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
+                <div className="w-8 h-px bg-[#C5A059]"></div>
+                <span className="text-sm font-semibold uppercase tracking-widest">Audiencia</span>
               </div>
-              <div>
-                <h3 className="text-yellow-400 font-semibold text-lg uppercase tracking-wider mb-2">Profesionales de Salud</h3>
-                <p className="text-yellow-400/70 text-base leading-relaxed">Médicos/as · Enfermeros/as · Profesionales de la salud interesados en rehabilitación integral</p>
+              <h2 className="text-5xl md:text-6xl font-semibold mb-10 tracking-tight leading-tight">
+                ¿A quién va<br />
+                <span className="text-[#C5A059]">dirigido?</span>
+              </h2>
+            </RevealOnScroll>
+            <RevealOnScroll direction="left" delay={0.1}>
+              <div className="space-y-7">
+                <div>
+                  <h3 className="text-white font-bold text-base uppercase tracking-wider mb-1">Académicos de la Facultad</h3>
+                  <p className="text-white/60 text-base leading-relaxed">Kinesiólogos/as · Terapeutas Ocupacionales · Fonoaudiólogos/as · Nutricionistas · Licenciados en Ciencias de la Actividad Física</p>
+                </div>
+                <div>
+                  <h3 className="text-white font-bold text-base uppercase tracking-wider mb-1">Profesionales de Salud</h3>
+                  <p className="text-white/60 text-base leading-relaxed">Médicos/as · Enfermeros/as · Profesionales de la salud interesados en rehabilitación integral</p>
+                </div>
+                <div>
+                  <h3 className="text-white font-bold text-base uppercase tracking-wider mb-1">Innovación, Diseño y Tecnología</h3>
+                  <p className="text-white/60 text-base leading-relaxed">Ingenieros/as · Arquitectos/as</p>
+                </div>
+                <div>
+                  <h3 className="text-white font-bold text-base uppercase tracking-wider mb-1">Academia y Emprendimiento</h3>
+                  <p className="text-white/60 text-base leading-relaxed">Investigadores · Docentes · Startups del mundo salud-tech</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-yellow-400 font-semibold text-lg uppercase tracking-wider mb-2">Innovación, Diseño y Tecnología</h3>
-                <p className="text-yellow-400/70 text-base leading-relaxed">Ingenieros/as · Arquitectos/as</p>
-              </div>
-              <div>
-                <h3 className="text-yellow-400 font-semibold text-lg uppercase tracking-wider mb-2">Academia y Emprendimiento</h3>
-                <p className="text-yellow-400/70 text-base leading-relaxed">Investigadores · Docentes · Startups del mundo salud-tech</p>
-              </div>
-            </div>
+            </RevealOnScroll>
           </div>
 
-          {/* Imágenes con parallax escalonado */}
-          <div className="grid grid-cols-2 gap-6">
+          {/* Imágenes 2x2 */}
+          <div className="lg:col-span-3 grid grid-cols-2 gap-5">
             {images.map((item, idx) => (
-              <div key={idx} className="flex flex-col gap-3">
-                <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden border-2 border-white/10 shadow-2xl">
-                  <img src={item.img} alt={item.label} className="w-full h-full object-cover" />
+              <RevealOnScroll key={idx} direction={idx % 2 === 0 ? 'right' : 'up'} delay={0.2 + idx * 0.1}>
+                <div className="flex flex-col gap-2">
+                  <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden border-2 border-white/10 shadow-2xl">
+                    <img src={item.img} alt={item.label} className="w-full h-full object-cover" />
+                  </div>
+                  <p className="text-center font-medium text-xs text-[#00B4D8] uppercase tracking-widest">{item.label}</p>
                 </div>
-                <p className="text-center font-medium text-sm text-cyan-400 uppercase tracking-tight">{item.label}</p>
-              </div>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
@@ -748,33 +783,36 @@ const thematicLinesWithDisciplines: Record<string, string> = {
 };
 
 const ThematicLines = () => (
-  <section id="tematicas" className="py-24 md:py-32 bg-transparent">
+  <section id="tematicas" className="py-24 md:py-32 bg-[#040d1a]/60 backdrop-blur-sm">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="mb-16">
-        <div className="inline-flex items-center gap-2 text-[#0A2463] mb-4">
-          <div className="w-8 h-px bg-transparent"></div>
-          <span className="text-sm font-semibold uppercase tracking-widest">Contenido</span>
-        </div>
-        <h2 className="text-5xl font-semibold text-[#0A2463] tracking-tight">
-          Líneas <span className="text-[#C5A059]">temáticas</span>
-        </h2>
+        <RevealOnScroll direction="up">
+          <div className="inline-flex items-center gap-2 text-[#C5A059] mb-4">
+            <div className="w-8 h-px bg-[#C5A059]"></div>
+            <span className="text-sm font-semibold uppercase tracking-widest">Contenido</span>
+          </div>
+          <h2 className="text-5xl font-semibold text-white tracking-tight">
+            Líneas <span className="text-[#C5A059]">temáticas</span>
+          </h2>
+        </RevealOnScroll>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {THEMATIC_LINES.map((line, idx) => (
-          <div
-            key={idx}
-            className="bg-transparent p-7 rounded-2xl border-2 border-[#C5A059] shadow-sm hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-default group relative overflow-hidden"
-          >
-            <div className="relative z-10">
-              <div className="w-8 h-8 rounded-lg bg-transparent/8 flex items-center justify-center mb-4 group-hover:bg-[#C5A059]/15 transition-colors">
-                <span className="text-xl font-semibold text-[#0A2463] group-hover:text-[#C5A059] transition-colors">{String(idx + 1).padStart(2, '0')}</span>
+          <RevealOnScroll key={idx} direction="up" delay={idx * 0.05}>
+            <div
+              className="bg-white/5 backdrop-blur-sm p-7 rounded-2xl border-2 border-[#C5A059] shadow-sm hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-default group relative overflow-hidden"
+            >
+              <div className="relative z-10">
+                <div className="w-8 h-8 rounded-lg bg-[#C5A059]/10 flex items-center justify-center mb-4 group-hover:bg-[#C5A059]/15 transition-colors">
+                  <span className="text-xl font-semibold text-[#C5A059] transition-colors">{String(idx + 1).padStart(2, '0')}</span>
+                </div>
+                <p className="font-medium text-2xl text-white leading-snug">{line}</p>
+                <p className="text-[#C5A059] text-sm mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-medium">
+                  {thematicLinesWithDisciplines[line] || 'Áreas relacionadas'}
+                </p>
               </div>
-              <p className="font-medium text-2xl text-[#0A2463] leading-snug">{line}</p>
-              <p className="text-[#C5A059] text-sm mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-medium">
-                {thematicLinesWithDisciplines[line] || 'Áreas relacionadas'}
-              </p>
             </div>
-          </div>
+          </RevealOnScroll>
         ))}
       </div>
     </div>
@@ -809,19 +847,21 @@ const Activities = () => {
               { icon: <GraduationCap className="w-10 h-10 text-[#C5A059]" />, text: 'Workshops tecnológicos' },
               { icon: <UserRoundCheck className="w-10 h-10 text-[#C5A059]" />, text: 'Córtel de consolidación' }
             ].map((item, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col items-start gap-3 bg-white/5 p-6 rounded-2xl hover:bg-white/10 transition-all border border-white/5 hover:border-[#C5A059]/30 hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#C5A059]/10 flex items-center justify-center">
-                  {item.icon}
+              <RevealOnScroll key={idx} direction="left" delay={idx * 0.1}>
+                <div
+                  className="flex flex-col items-start gap-3 bg-white/5 p-6 rounded-2xl hover:bg-white/10 transition-all border border-white/5 hover:border-[#C5A059]/30 hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#C5A059]/10 flex items-center justify-center">
+                    {item.icon}
+                  </div>
+                  <span className="font-medium text-xl leading-snug text-slate-200">{item.text}</span>
                 </div>
-                <span className="font-medium text-xl leading-snug text-slate-200">{item.text}</span>
-              </div>
+              </RevealOnScroll>
             ))}
           </div>
           <div className="order-1 lg:order-2">
-            <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
+            <RevealOnScroll direction="right">
+              <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
               <div className="w-8 h-px bg-[#C5A059]"></div>
               <span className="text-sm font-semibold uppercase tracking-widest">Programa</span>
             </div>
@@ -831,6 +871,7 @@ const Activities = () => {
             <p className="text-xl text-slate-400 leading-relaxed font-light">
               Actividades diseñadas para el intercambio de ideas, co-creación de soluciones, aprendizaje y networking estratégico entre el ecosistema de innovación en salud.
             </p>
+            </RevealOnScroll>
           </div>
         </div>
       </div>
@@ -841,21 +882,24 @@ const Activities = () => {
 // ─────────────────────────────────────────────
 // TIMELINE CHALLENGE
 // ─────────────────────────────────────────────
-const TimelineChallenge = () => (
-  <section id="desafio" className="py-24 md:py-32 bg-transparent overflow-hidden">
+const TimelineChallenge = () => {
+  const stepIcons = [Rocket, GraduationCap, MousePointerClick, Handshake, Lightbulb, UserRoundCheck, Trophy];
+
+  return (
+  <section id="desafio" className="py-24 md:py-32 bg-[#0A2463]/50 backdrop-blur-sm overflow-hidden">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-20">
-        <div className="inline-flex items-center gap-2 text-[#0A2463] mb-5">
-          <div className="w-8 h-px bg-transparent"></div>
+        <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
+          <div className="w-8 h-px bg-[#C5A059]"></div>
           <span className="text-sm font-semibold uppercase tracking-widest">Desafío</span>
-          <div className="w-8 h-px bg-transparent"></div>
+          <div className="w-8 h-px bg-[#C5A059]"></div>
         </div>
-        <h2 className="text-4xl md:text-5xl font-semibold text-[#0A2463] mb-6 tracking-tight">
+        <h2 className="text-4xl md:text-5xl font-semibold text-white mb-6 tracking-tight">
           Desafío de Innovación Abierta<br />
           <span className="text-[#00B4D8]">Teletón – USS</span>
         </h2>
-        <div className="max-w-3xl mx-auto p-8 border-2 border-[#00B4D8]/30 rounded-3xl bg-[#00B4D8]/5">
-          <p className="text-xl text-slate-600 font-medium leading-relaxed">
+        <div className="max-w-3xl mx-auto p-8 border-2 border-[#00B4D8]/30 rounded-3xl bg-[#00B4D8]/5 backdrop-blur-sm">
+          <p className="text-xl text-white/80 font-medium leading-relaxed">
             Desafío para estudiantes USS a nivel nacional para el desarrollo de soluciones territoriales del proceso de rehabilitación e inclusión.
           </p>
         </div>
@@ -871,33 +915,37 @@ const TimelineChallenge = () => (
           {/* Pista animada — se pausa al hover */}
           <div className="flex gap-0 timeline-track w-max">
             {/* Contenido cuadruplicado para bucle y buffer de scroll sin borde visible */}
-            {[...TIMELINE, ...TIMELINE, ...TIMELINE, ...TIMELINE].map((step, idx) => (
+            {[...TIMELINE, ...TIMELINE, ...TIMELINE, ...TIMELINE].map((step, idx) => {
+              const IconComponent = stepIcons[idx % TIMELINE.length];
+              return (
               <div key={idx} className="flex items-start shrink-0">
                 {/* Paso */}
                 <div className="flex flex-col items-center w-56 px-2">
-                  {/* Nodo */}
-                  <div className="w-8 h-8 rounded-2xl bg-transparent text-white flex items-center justify-center font-bold text-sm shadow-lg border-2 border-white z-10 shrink-0">
-                    {(idx % TIMELINE.length) + 1}
+                  {/* Nodo con ícono */}
+                  <div className="w-12 h-12 rounded-full bg-[#0A2463] text-[#C5A059] flex items-center justify-center shadow-lg border-2 border-[#C5A059] z-10 shrink-0">
+                    <IconComponent className="w-5 h-5" />
                   </div>
                   {/* Card */}
-                  <div className="mt-4 bg-white border border-slate-100 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all rounded-2xl p-5 text-center w-full cursor-default">
+                  <div className="mt-4 bg-[#0D1B2A]/80 backdrop-blur-sm border border-white/10 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all rounded-2xl p-5 text-center w-full cursor-default">
                     <p className="text-[#00B4D8] font-semibold text-xs uppercase tracking-widest mb-1">{step.month}</p>
-                    <h4 className="font-semibold text-[#0A2463] text-base mb-2 leading-tight">{step.title}</h4>
-                    <p className="text-sm text-slate-500 leading-relaxed">{step.desc}</p>
+                    <h4 className="font-semibold text-white text-base mb-2 leading-tight">{step.title}</h4>
+                    <p className="text-sm text-white/60 leading-relaxed">{step.desc}</p>
                   </div>
                 </div>
                 {/* Conector */}
                 <div className="flex items-center mt-6 w-12 shrink-0">
-                  <div className="w-full h-px bg-gradient-to-r from-[#0A2463] to-[#00B4D8]"></div>
+                  <div className="w-full h-px bg-gradient-to-r from-[#C5A059] to-[#00B4D8]"></div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
     </div>
   </section>
-);
+  );
+};
 
 // ─────────────────────────────────────────────
 // GALLERY
@@ -921,15 +969,15 @@ const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
-    <section className="py-20 bg-transparent">
+    <section className="py-20 bg-[#040d1a]/60 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 text-[#0A2463] mb-5">
-            <div className="w-8 h-px bg-transparent"></div>
+          <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
+            <div className="w-8 h-px bg-[#C5A059]"></div>
             <span className="text-sm font-semibold uppercase tracking-widest">Galería</span>
-            <div className="w-8 h-px bg-transparent"></div>
+            <div className="w-8 h-px bg-[#C5A059]"></div>
           </div>
-          <h2 className="text-4xl font-semibold text-[#0A2463] tracking-tight">
+          <h2 className="text-4xl font-semibold text-white tracking-tight">
             Lanzamiento Desafío de <span className="text-[#00B4D8]">Innovación Abierta</span>
           </h2>
         </div>
@@ -1095,25 +1143,25 @@ const SpeakersSection = ({ onSelectSpeaker }: { onSelectSpeaker: (speaker: Speak
 // REGISTRATION
 // ─────────────────────────────────────────────
 const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void }) => (
-  <section id="registro" className="py-24 md:py-32 bg-transparent">
+  <section id="registro" className="py-24 md:py-32 bg-[#040d1a]/60 backdrop-blur-sm">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-16">
-        <div className="inline-flex items-center gap-2 text-[#0A2463] mb-5">
-          <div className="w-8 h-px bg-transparent"></div>
+        <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
+          <div className="w-8 h-px bg-[#C5A059]"></div>
           <span className="text-sm font-semibold uppercase tracking-widest">Registro</span>
-          <div className="w-8 h-px bg-transparent"></div>
+          <div className="w-8 h-px bg-[#C5A059]"></div>
         </div>
-        <h2 className="text-5xl font-semibold text-[#0A2463] mb-4 tracking-tight">
+        <h2 className="text-5xl font-semibold text-white mb-4 tracking-tight">
           Inscríbete <span className="text-[#00B4D8]">al Congreso</span>
         </h2>
-        <p className="text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed font-light">
+        <p className="text-xl text-white/60 max-w-2xl mx-auto leading-relaxed font-light">
           Asegura tu lugar en el evento de innovación en rehabilitación más importante del año.
         </p>
       </div>
 
       <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
         {/* Comunidad USS */}
-        <div className="bg-transparent text-white rounded-3xl p-10 relative overflow-hidden group shadow-2xl transition-all hover:-translate-y-2 flex flex-col">
+        <div className="bg-[#0A2463]/80 backdrop-blur-sm text-white rounded-3xl p-10 relative overflow-hidden group shadow-2xl transition-all hover:-translate-y-2 flex flex-col border border-white/10">
           <div className="absolute -right-12 -top-12 w-48 h-48 bg-[#C5A059]/10 rounded-full blur-3xl group-hover:bg-[#C5A059]/20 transition-all"></div>
           <div className="absolute top-0 left-0 right-0 h-1 uss-gradient-bar"></div>
           <div className="relative z-10 flex-1 flex flex-col">
@@ -1142,29 +1190,29 @@ const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') 
         </div>
 
         {/* Público General */}
-        <div className="bg-transparent/80 backdrop-blur-sm rounded-3xl p-10 border-2 border-white/20 shadow-xl transition-all hover:-translate-y-2 flex flex-col">
+        <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-10 border-2 border-white/20 shadow-xl transition-all hover:-translate-y-2 flex flex-col">
           <div className="flex-1 flex flex-col">
             <div className="mb-7">
-              <h3 className="text-2xl font-semibold text-[#0A2463] mb-1">Público General</h3>
-              <p className="text-slate-400 font-medium text-sm uppercase tracking-widest">Profesionales y Emprendedores</p>
+              <h3 className="text-2xl font-semibold text-white mb-1">Público General</h3>
+              <p className="text-white/50 font-medium text-sm uppercase tracking-widest">Profesionales y Emprendedores</p>
             </div>
             <div className="flex items-baseline gap-2 mb-8">
-              <span className="text-5xl font-black text-[#0A2463]">$60.000</span>
-              <span className="text-base font-normal text-slate-400">CLP</span>
+              <span className="text-5xl font-black text-white">$60.000</span>
+              <span className="text-base font-normal text-white/50">CLP</span>
             </div>
             <ul className="space-y-3.5 mb-10 flex-1">
               {['Acceso total a charlas magistrales', 'Certificado de asistencia impreso', 'Pack de bienvenida', 'Acceso a workshops técnicos', 'Coffee break y Almuerzo'].map((item, idx) => (
                 <li key={idx} className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full bg-transparent/10 border border-[#0A2463]/30 flex items-center justify-center flex-shrink-0">
-                    <div className="w-1.5 h-1.5 rounded-full bg-transparent"></div>
+                  <div className="w-5 h-5 rounded-full bg-white/10 border border-white/30 flex items-center justify-center flex-shrink-0">
+                    <div className="w-1.5 h-1.5 rounded-full bg-white"></div>
                   </div>
-                  <span className="text-base font-medium text-slate-600">{item}</span>
+                  <span className="text-base font-medium text-white/80">{item}</span>
                 </li>
               ))}
             </ul>
             <button
               onClick={() => onOpenModal('general')}
-              className="w-full bg-transparent text-white py-4 rounded-xl font-black text-base hover:bg-[#C5A059] hover:text-[#0A2463] transition-all uppercase tracking-widest"
+              className="w-full bg-[#0A2463] text-white py-4 rounded-xl font-black text-base hover:bg-[#C5A059] hover:text-[#0A2463] transition-all uppercase tracking-widest border border-white/20"
             >
               COMPRAR ENTRADA
             </button>
@@ -1179,11 +1227,11 @@ const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') 
 // PARTICIPATING COMPANIES
 // ─────────────────────────────────────────────
 const ParticipatingCompanies = () => (
-  <section className="py-20 bg-transparent border-t border-white/10">
+  <section className="py-20 bg-[#0A2463]/50 backdrop-blur-sm border-t border-white/10">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-14">
         <p className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-400 mb-2">Con el apoyo de</p>
-        <h2 className="text-3xl font-semibold text-[#0A2463] uppercase tracking-tight">
+        <h2 className="text-3xl font-semibold text-white uppercase tracking-tight">
           Empresas <span className="text-[#00B4D8]">Participantes</span>
         </h2>
       </div>
@@ -1238,7 +1286,7 @@ const ParticipatingCompanies = () => (
 const Footer = () => (
   <footer className="bg-[#0D1B2A] text-white">
     {/* Main footer content */}
-    <div className="container-lg py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
         {/* Column 1: Universidad */}
         <div>
@@ -1369,7 +1417,7 @@ export default function App() {
           className="w-full h-full object-cover"
           src="https://res.cloudinary.com/dfvfy8tqk/video/upload/v1773079766/Multimedia1_ekhcsy.mp4"
         />
-        <div id="global-video-overlay" className="absolute inset-0 bg-[#040d1a]/40 transition-colors duration-500" />
+        <div id="global-video-overlay" className="absolute inset-0 bg-[#040d1a]/50 transition-colors duration-500" />
       </div>
       <style>{`
         .track-scrollable {
@@ -1400,10 +1448,10 @@ export default function App() {
       <Hero onOpenModal={openModal} />
       <EventCountdownSection />
       <Audience />
-      <ThematicLines />
-      <Activities />
       <TimelineChallenge />
       <Gallery />
+      <ThematicLines />
+      <Activities />
       <SpeakersSection onSelectSpeaker={setSelectedSpeaker} />
       <Registration onOpenModal={openModal} />
       <ParticipatingCompanies />
