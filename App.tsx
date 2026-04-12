@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { Mic2, BadgeCheck, Users, Trophy, Settings, Handshake } from 'lucide-react';
+import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion';
+import { Mic2, BadgeCheck, Users, Trophy, Settings, Handshake, X, Rocket, GraduationCap, MousePointerClick, Lightbulb, UserRoundCheck } from 'lucide-react';
 import { SPEAKERS, THEMATIC_LINES, TIMELINE } from './constants';
 import { Speaker } from './types';
 
@@ -50,169 +50,166 @@ const RegistrationModal = ({ isOpen, onClose, type, onSwitchType }: { isOpen: bo
     }
 
     setLoading(true);
-
-    try {
-      const response = await fetch('/api/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...formData,
-          type: type === 'uss' ? 'Comunidad USS' : 'Público General',
-          timestamp: new Date().toISOString()
-        })
-      });
-
-      if (response.ok) {
-        setStep('success');
-      } else {
-        alert('Hubo un error al procesar tu registro. Por favor intenta nuevamente.');
-      }
-    } catch (error) {
-      console.error('Error:', error);
-      alert('Error de conexión. Intenta más tarde.');
-    } finally {
-      setLoading(false);
-    }
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    setLoading(false);
+    setStep('success');
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-[#0A2463]/85 backdrop-blur-sm" onClick={onClose}></div>
-      <div className="relative bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden"
-        style={{ animation: 'modalIn 0.35s cubic-bezier(.22,1,.36,1)' }}>
-        <div className="absolute top-0 left-0 right-0 h-1.5 uss-gradient-bar"></div>
-        <button onClick={onClose} className="absolute top-5 right-5 text-slate-400 hover:text-[#0A2463] transition-colors w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100">
-          <span className="material-symbols-outlined">close</span>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose}></div>
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.95 }}
+        className="relative w-full max-w-lg bg-[#0D1B2A] border border-white/10 rounded-2xl p-8 shadow-2xl"
+      >
+        <button onClick={onClose} className="absolute top-4 right-4 text-white/50 hover:text-white">
+          <X size={24} />
         </button>
 
         {step === 'form' ? (
-          <div className="p-10">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-1 h-8 rounded-full bg-[#C5A059]"></div>
-              <h3 className="text-2xl font-semibold text-[#0A2463]">
-                {type === 'uss' ? 'Registro Comunidad USS' : 'Inscripción General'}
-              </h3>
-            </div>
-            <p className="text-slate-500 mb-8 font-medium text-base">
-              {type === 'uss' ? 'Acceso liberado para la comunidad universitaria.' : 'Inscríbete para asegurar tu entrada al congreso.'}
+          <>
+            <h3 className="text-2xl font-semibold text-white mb-2">
+              {type === 'uss' ? 'Inscripción Comunidad USS' : 'Inscripción Público General'}
+            </h3>
+            <p className="text-white/60 mb-6">
+              {type === 'uss' ? 'Ingresa con tu correo institucional' : 'Únete al Congreso'}
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Nombre Completo</label>
+                <label className="block text-white/80 text-sm mb-1">Nombre completo</label>
                 <input
-                  required
                   type="text"
+                  required
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/30 focus:border-[#C5A059] focus:outline-none"
+                  placeholder="Tu nombre"
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-[#0A2463] focus:ring-0 focus:border-[#0A2463] outline-none transition-all font-medium"
-                  placeholder="Juan Pérez"
+                  onChange={e => setFormData({ ...formData, name: e.target.value })}
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Correo Electrónico</label>
+                <label className="block text-white/80 text-sm mb-1">Correo electrónico</label>
                 <input
-                  required
                   type="email"
+                  required
+                  className={`w-full bg-white/5 border rounded-lg px-4 py-3 text-white placeholder:text-white/30 focus:outline-none ${emailError ? 'border-red-500 focus:border-red-500' : 'border-white/10 focus:border-[#C5A059]'}`}
+                  placeholder={type === 'uss' ? 'nombre@uss.cl' : 'tu@email.com'}
                   value={formData.email}
-                  onChange={(e) => handleEmailChange(e.target.value)}
-                  className={`w-full px-4 py-3 rounded-xl border-2 bg-slate-50 text-[#0A2463] focus:ring-0 outline-none transition-all font-medium ${emailError ? 'border-amber-400 focus:border-amber-500' : 'border-slate-200 focus:border-[#0A2463]'}`}
-                  placeholder={type === 'uss' ? 'nombre@uss.cl' : 'ejemplo@correo.cl'}
+                  onChange={e => handleEmailChange(e.target.value)}
                 />
                 {emailError && (
-                  <div className="mt-2 p-3 bg-amber-50 border border-amber-200 rounded-lg">
-                    <p className="text-amber-700 text-sm font-medium">{emailError}</p>
-                    {onSwitchType && (
+                  <div className="mt-2">
+                    <p className="text-red-400 text-sm mb-2">{emailError}</p>
+                    {type === 'uss' && onSwitchType && (
                       <button
                         type="button"
                         onClick={() => onSwitchType('general')}
-                        className="mt-2 text-sm font-bold text-[#0A2463] underline hover:text-[#C5A059] transition-colors"
+                        className="text-[#00B4D8] text-sm hover:underline"
                       >
-                        → Inscribirme como Público Externo
+                        → Inscribirse como público externo
                       </button>
                     )}
                   </div>
                 )}
               </div>
-              {type === 'uss' ? (
-                <>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Carrera / Facultad</label>
-                    <input
-                      required
-                      type="text"
-                      value={formData.institution}
-                      onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-[#0A2463] focus:ring-0 focus:border-[#0A2463] outline-none transition-all font-medium"
-                      placeholder="Ej. Ingeniería Civil Industrial"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Sede</label>
-                    <select
-                      required
-                      value={formData.location}
-                      onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-[#0A2463] focus:ring-0 focus:border-[#0A2463] outline-none transition-all font-medium appearance-none"
-                    >
-                      <option value="" disabled>Selecciona tu sede</option>
-                      <option value="Sede Santiago">Sede Santiago</option>
-                      <option value="Sede Concepción">Sede Concepción</option>
-                      <option value="Sede Valdivia">Sede Valdivia</option>
-                      <option value="Sede De la Patagonia">Sede De la Patagonia</option>
-                      <option value="Modalidad Advance / Online">Modalidad Advance / Online</option>
-                      <option value="Otra">Otra</option>
-                    </select>
-                  </div>
-                </>
-              ) : (
-                <div>
-                  <label className="block text-sm font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Empresa u Organización</label>
-                  <input
-                    required
-                    type="text"
-                    value={formData.institution}
-                    onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-[#0A2463] focus:ring-0 focus:border-[#0A2463] outline-none transition-all font-medium"
-                    placeholder="Nombre de tu empresa"
-                  />
-                </div>
-              )}
-              <div className="pt-4">
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className={`w-full bg-[#0A2463] text-white py-4 rounded-xl font-black text-base transition-all shadow-lg flex items-center justify-center gap-2 uppercase tracking-widest ${loading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-[#C5A059] hover:text-[#0A2463]'}`}
-                >
-                  {loading ? (
-                    <>
-                      <span className="animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full"></span>
-                      PROCESANDO...
-                    </>
-                  ) : 'FINALIZAR REGISTRO'}
-                </button>
+              <div>
+                <label className="block text-white/80 text-sm mb-1">Institución</label>
+                <input
+                  type="text"
+                  required
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/30 focus:border-[#C5A059] focus:outline-none"
+                  placeholder="Universidad u organización"
+                  value={formData.institution}
+                  onChange={e => setFormData({ ...formData, institution: e.target.value })}
+                />
               </div>
+              <div>
+                <label className="block text-white/80 text-sm mb-1">Ciudad / País</label>
+                <input
+                  type="text"
+                  required
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/30 focus:border-[#C5A059] focus:outline-none"
+                  placeholder="Santiago, Chile"
+                  value={formData.location}
+                  onChange={e => setFormData({ ...formData, location: e.target.value })}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-[#C5A059] hover:bg-[#B08D4A] text-[#0D1B2A] font-semibold py-3 rounded-lg transition-colors disabled:opacity-50"
+              >
+                {loading ? 'Inscribiendo...' : 'Inscribirse'}
+              </button>
             </form>
-          </div>
+          </>
         ) : (
-          <div className="p-12 text-center">
-            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-600">
-              <span className="material-symbols-outlined text-5xl">check_circle</span>
+          <div className="text-center py-8">
+            <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Check size={32} className="text-green-400" />
             </div>
-            <h3 className="text-3xl font-black text-[#0A2463] mb-4">¡Registro Exitoso!</h3>
-            <p className="text-slate-500 mb-8 font-medium">
-              Hemos enviado un correo con los detalles de tu participación y el código QR de acceso. ¡Nos vemos en octubre!
-            </p>
-            <button onClick={onClose} className="bg-[#0A2463] text-white px-10 py-4 rounded-xl font-bold hover:bg-[#C5A059] hover:text-[#0A2463] transition-all uppercase tracking-widest">
-              CERRAR
+            <h3 className="text-2xl font-semibold text-white mb-2">¡Inscripción exitosa!</h3>
+            <p className="text-white/60 mb-6">Recibirás un correo de confirmación pronto.</p>
+            <button
+              onClick={onClose}
+              className="bg-[#C5A059] hover:bg-[#B08D4A] text-[#0D1B2A] font-semibold px-8 py-3 rounded-lg transition-colors"
+            >
+              Cerrar
             </button>
           </div>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 };
 
+// ─────────────────────────────────────────────
+// SPEAKER MODAL
+// ─────────────────────────────────────────────
+const SpeakerModal = ({ speaker, onClose }: { speaker: Speaker, onClose: () => void }) => {
+  if (!speaker) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose}></div>
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.95 }}
+        className="relative w-full max-w-2xl bg-[#0D1B2A] border border-white/10 rounded-2xl p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
+      >
+        <button onClick={onClose} className="absolute top-4 right-4 text-white/50 hover:text-white">
+          <X size={24} />
+        </button>
+
+        <div className="flex flex-col md:flex-row gap-6">
+          <div className="w-40 h-40 shrink-0 rounded-xl overflow-hidden border-2 border-[#C5A059]">
+            <img
+              src={speaker.image}
+              alt={speaker.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div>
+            <h3 className="text-2xl font-semibold text-white mb-1">{speaker.name}</h3>
+            <p className="text-[#00B4D8] font-medium mb-4">{speaker.role}</p>
+            {speaker.bio ? (
+              <p className="text-white/80 leading-relaxed">{speaker.bio}</p>
+            ) : (
+              <p className="text-white/40 italic">Biografía no disponible</p>
+            )}
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// NAVBAR
 // ─────────────────────────────────────────────
 // NAVBAR
 // ─────────────────────────────────────────────
@@ -265,16 +262,16 @@ const Navbar = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => voi
 
   return (
     <nav className={`fixed w-full z-50 transition-all duration-400 ${isScrolled
-      ? 'bg-white shadow-md py-3 border-b border-gray-200'
-      : 'bg-white/90 backdrop-blur-md shadow-sm py-4'
+      ? 'bg-[#0A2463] shadow-md py-3 border-b border-white/10'
+      : 'bg-[#0A2463]/90 backdrop-blur-md shadow-sm py-4'
       }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-5">
-            <img src="https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772040104/descarga_rwchuc.jpg" alt="USS Logo" className="h-9 md:h-11 rounded-lg" />
+            <img src="https://cdn.uss.cl/content/uploads/2025/10/22175619/USShorizontal-tagline-ilumina-blanco.svg" alt="USS Logo" className="h-9 md:h-11" />
             <div className="w-px h-7 bg-gray-300 hidden md:block"></div>
             <span className="font-display font-bold text-[#0A2463] tracking-tight hidden md:block text-sm">
-              Fronteras en <span className="text-[#C5A059]">Innovación 2026</span>
+              <img src="https://res.cloudinary.com/dfvfy8tqk/image/upload/v1774487408/logo-fronteras-blanco_g3eogf.svg" alt="Fronteras en Innovación" className="h-8 object-contain" />
             </span>
           </div>
 
@@ -286,7 +283,7 @@ const Navbar = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => voi
                 onClick={(e) => handleNavClick(e, item.id)}
                 className={`px-4 py-2 rounded-md justify-center text-sm font-semibold transition-all flex items-center gap-1 ${activeSection === item.id
                   ? 'bg-[#3b82f6] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-[#0A2463] hover:bg-slate-100'
+                  : 'text-white hover:text-white hover:bg-white/10'
                   }`}
               >
                 {activeSection === item.id && <span className="w-1.5 h-1.5 rounded-full bg-white mr-1 animate-pulse" />}
@@ -301,14 +298,14 @@ const Navbar = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => voi
             </button>
           </div>
 
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden text-[#0A2463] p-2 hover:bg-slate-100 rounded-md">
+          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden text-white p-2 hover:bg-white/10 rounded-md">
             <span className="material-symbols-outlined text-3xl">{isMenuOpen ? 'close' : 'menu'}</span>
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
-      <div className={`md:hidden absolute top-full left-0 w-full bg-white border-t border-gray-200 shadow-xl transition-all duration-300 ${isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'}`}>
+      <div className={`md:hidden absolute top-full left-0 w-full bg-[#0A2463] border-t border-white/10 shadow-xl transition-all duration-300 ${isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'}`}>
         <div className="px-4 py-6 flex flex-col gap-2">
           {menuItems.map((item) => (
             <a
@@ -366,7 +363,7 @@ const Countdown = () => {
         { label: 'Seg', value: timeLeft.seconds }
       ].map((item, idx) => (
         <div key={idx} className="flex flex-col items-center gap-2">
-          <div className="w-full aspect-square bg-[#0A2463]/80 border border-[#C5A059]/30 rounded-2xl flex items-center justify-center shadow-xl">
+          <div className="w-full aspect-square bg-transparent/80 border border-[#C5A059]/30 rounded-2xl flex items-center justify-center shadow-xl">
             <span className="text-2xl md:text-3xl font-black text-[#C5A059] tabular-nums">{item.value.toString().padStart(2, '0')}</span>
           </div>
           <span className="text-base uppercase font-bold tracking-widest text-slate-400">{item.label}</span>
@@ -523,11 +520,6 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
   return (
     <section ref={ref} className="relative min-h-screen flex items-center bg-[#040d1a] overflow-hidden">
 
-      {/* Fondo — chip animado */}
-      <motion.div style={{ y: bgY }} className="absolute inset-0 z-0 opacity-50">
-        <ChipBg />
-      </motion.div>
-
       {/* Orbs y grid sutil */}
       <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
         <div className="absolute top-[15%] left-[10%] w-72 h-72 bg-[#C5A059]/15 rounded-full blur-[80px] animate-pulse" style={{ animationDuration: '4s' }}></div>
@@ -553,24 +545,16 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
             {/* Badge */}
             <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-[#C5A059]/40 bg-[#C5A059]/10 backdrop-blur-sm text-[#C5A059] font-bold text-xs tracking-[0.2em] uppercase mb-10">
               <span className="w-1.5 h-1.5 bg-[#C5A059] rounded-full animate-pulse"></span>
-              Primera Edición &nbsp;·&nbsp; Octubre 2026
+              Primera Edición
             </div>
 
             {/* Título */}
-            <h1 className="font-display font-black text-white leading-[0.95] mb-10 tracking-tight">
-              <span className="block text-5xl md:text-7xl lg:text-8xl uppercase tracking-[0.04em] text-white/80 mb-2">Congreso</span>
-              <span
-                className="block text-6xl md:text-8xl lg:text-[6.5rem] uppercase leading-none"
-                style={{
-                  backgroundImage: 'linear-gradient(135deg, #C5A059 0%, #ffe49a 40%, #C5A059 70%, #d4a832 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundSize: '200% auto',
-                  animation: 'shimmerGold 4s linear infinite'
-                }}
-              >
-                Fronteras en<br />Innovación
-              </span>
+            <h1 className="flex flex-col items-start mb-10">
+              <img
+                src="https://res.cloudinary.com/dfvfy8tqk/image/upload/v1774487408/logo-fronteras-blanco_g3eogf.svg"
+                alt="Fronteras en Innovación"
+                className="h-28 md:h-40 lg:h-48 object-contain"
+              />
             </h1>
 
             {/* Info */}
@@ -605,16 +589,11 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
                   ></span>
                   <span className="relative z-10">INSCRIBIRSE AQUÍ</span>
                 </button>
-                <img
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMd_OskuohaGDcR7PPCd1w1wvI8QEbjvs-sr_DIh9zLYX_zjrT_XsQm2evtr1OMLb8pVPt6RkMPCWMMYh68OkWYzpfU3lA84cyC5vnBaicjUjtbl8rCA2vZlRJz2UCYFD8nU7PcxsFgnW6EXZzyvUEEll-jYsiPcH1vu9L1CAOL4iA9ckOyv96Nje99PA-BAqoRZfpVBnO5Q1ciRSHPCOD8jWDo1A2_IapZur-hQMwy8DQWkQMDx43hkJqZG5hRTxLzw3eZaWu"
-                  className="h-11 invert brightness-0 opacity-60 hover:opacity-100 transition-opacity"
-                  alt="Teletón"
-                />
               </div>
               <p className="text-slate-400 font-semibold text-base">
-                <span className="text-white">Entrada General: $50.000</span>
+                <span className="text-white">Entrada General: $60.000</span>
                 <span className="mx-3 opacity-30">|</span>
-                <span className="text-[#00B4D8]">Comunidad USS: Gratis</span>
+                <span className="text-[#00B4D8]">Comunidad USS: $30.000</span>
               </p>
             </div>
           </motion.div>
@@ -639,7 +618,7 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
 // EVENT COUNTDOWN SECTION
 // ─────────────────────────────────────────────
 const EventCountdownSection = () => (
-  <section className="py-14 bg-[#0A2463] border-y border-white/5 relative overflow-hidden">
+  <section className="py-14 bg-transparent border-y border-white/5 relative overflow-hidden">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
 
@@ -695,14 +674,15 @@ const Audience = () => {
   const images = [
     { label: 'Innovación tecnológica', img: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772912154/Gemini_Generated_Image_yrlwepyrlwepyrlw_xs0mot.png', y: imgY1 },
     { label: 'Innovación social', img: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772809180/Gemini_Generated_Image_a9fpbta9fpbta9fp_ln5jwv.png', y: imgY2 },
-    { label: 'Impacto territorial', img: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772915609/torrres-del-paine-5_tqnu0m.png', y: imgY3 }
+    { label: 'Impacto territorial', img: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772915609/torrres-del-paine-5_tqnu0m.png', y: imgY3 },
+    { label: 'Interdisciplina', img: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775930153/Esta_imagen_muestra_202604111355_igem6c.jpg', y: imgY1 }
   ];
 
   return (
-    <section ref={ref} id="publico" className="py-24 md:py-32 bg-[#0A2463] text-white overflow-hidden">
+    <section ref={ref} id="publico" className="py-24 md:py-32 bg-transparent text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div>
+        <div className="grid lg:grid-cols-5 gap-16 items-center">
+          <div className="lg:col-span-2">
             <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
               <div className="w-8 h-px bg-[#C5A059]"></div>
               <span className="text-sm font-semibold uppercase tracking-widest">Audiencia</span>
@@ -711,29 +691,34 @@ const Audience = () => {
               ¿A quién va<br />
               <span className="text-[#C5A059]">dirigido?</span>
             </h2>
-            <p className="text-xl text-slate-300 leading-relaxed mb-10 font-light">
-              Profesionales del área de rehabilitación y calidad de vida, académicos y estudiantes de carreras afines, emprendedores y startups del ecosistema de salud.
-            </p>
-            <div className="flex flex-col gap-3">
-              {['Kinesiólogos y Terapeutas Ocupacionales', 'Fonoaudiólogos y Educadores Diferenciales', 'Investigadores y Académicos', 'Emprendedores del ecosistema salud-tech'].map((item, idx) => (
-                <div key={idx} className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/60 flex items-center justify-center flex-shrink-0">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></div>
-                  </div>
-                  <span className="text-base text-slate-300 font-medium">{item}</span>
-                </div>
-              ))}
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-yellow-400 font-semibold text-lg uppercase tracking-wider mb-2">Académicos de la Facultad</h3>
+                <p className="text-yellow-400/70 text-base leading-relaxed">Kinesiólogos/as · Terapeutas Ocupacionales · Fonoaudiólogos/as · Nutricionistas · licenciados en Ciencias de la Actividad Física</p>
+              </div>
+              <div>
+                <h3 className="text-yellow-400 font-semibold text-lg uppercase tracking-wider mb-2">Profesionales de Salud</h3>
+                <p className="text-yellow-400/70 text-base leading-relaxed">Médicos/as · Enfermeros/as · Profesionales de la salud interesados en rehabilitación integral</p>
+              </div>
+              <div>
+                <h3 className="text-yellow-400 font-semibold text-lg uppercase tracking-wider mb-2">Innovación, Diseño y Tecnología</h3>
+                <p className="text-yellow-400/70 text-base leading-relaxed">Ingenieros/as · Arquitectos/as</p>
+              </div>
+              <div>
+                <h3 className="text-yellow-400 font-semibold text-lg uppercase tracking-wider mb-2">Academia y Emprendimiento</h3>
+                <p className="text-yellow-400/70 text-base leading-relaxed">Investigadores · Docentes · Startups del mundo salud-tech</p>
+              </div>
             </div>
           </div>
 
           {/* Imágenes con parallax escalonado */}
-          <div className="flex gap-4 md:gap-5 h-[480px] overflow-hidden">
+          <div className="grid grid-cols-2 gap-6">
             {images.map((item, idx) => (
-              <div key={idx} className="flex-1 flex flex-col gap-3 overflow-hidden">
-                <motion.div style={{ y: item.y }} className="w-full h-full rounded-[1.75rem] overflow-hidden border-2 border-white/10 shadow-2xl">
-                  <img src={item.img} alt={item.label} className="w-full h-full object-cover object-center scale-110" />
-                </motion.div>
-                <p className="text-center font-medium text-sm text-[#00B4D8] uppercase tracking-tight">{item.label}</p>
+              <div key={idx} className="flex flex-col gap-3">
+                <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden border-2 border-white/10 shadow-2xl">
+                  <img src={item.img} alt={item.label} className="w-full h-full object-cover" />
+                </div>
+                <p className="text-center font-medium text-sm text-cyan-400 uppercase tracking-tight">{item.label}</p>
               </div>
             ))}
           </div>
@@ -746,12 +731,28 @@ const Audience = () => {
 // ─────────────────────────────────────────────
 // THEMATIC LINES
 // ─────────────────────────────────────────────
+const thematicLinesWithDisciplines: Record<string, string> = {
+  "Neurorrehabilitación": "Robótica, Electroestimulación, Neuroprótesis, Interfaz cerebro computador",
+  "Robótica y neuroprótesis": "Robótica de rehabilitación, Prótesis neurales, Exoesqueletos",
+  "Electroestimulación": "Estimulación eléctrica funcional, Neuromodulación, Terapia física",
+  "Interfaz cerebro computador": "BCI, Señales neuronales, Neurofeedback",
+  "Biosensores y biomarcadores": "Diagnóstico remoto, Wearables, Monitorización continua",
+  "Rendimiento deportivo": "Alto rendimiento deportivo, Biomecánica, Prevención de lesiones",
+  "Innovación social": "Impacto territorial, Modelos de innovación social, Inclusión",
+  "Gestión en innovación": "Gestión en innovación, Modelos de negocio, Transferencia tecnológica",
+  "Innovación alimentaria": "Innovación alimentaria, Alimentación funcional, Nutraceuticales",
+  "Innovación endémica": "Innovación territorial, Recursos locales, Desarrollo sostenible",
+  "Inclusión de género": "Equidad de género, Diversidad, Accesibilidad",
+  "Ciencia de datos": "Ciencia de datos, Machine learning, Big data en salud",
+  "Biomateriales": "Biomateriales, Ingeniería de tejidos, Implantes inteligentes"
+};
+
 const ThematicLines = () => (
-  <section id="tematicas" className="py-24 md:py-32 bg-[#F8FAFC]">
+  <section id="tematicas" className="py-24 md:py-32 bg-transparent">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="mb-16">
         <div className="inline-flex items-center gap-2 text-[#0A2463] mb-4">
-          <div className="w-8 h-px bg-[#0A2463]"></div>
+          <div className="w-8 h-px bg-transparent"></div>
           <span className="text-sm font-semibold uppercase tracking-widest">Contenido</span>
         </div>
         <h2 className="text-5xl font-semibold text-[#0A2463] tracking-tight">
@@ -762,12 +763,17 @@ const ThematicLines = () => (
         {THEMATIC_LINES.map((line, idx) => (
           <div
             key={idx}
-            className="bg-white p-7 rounded-2xl border border-slate-100 border-l-4 border-l-[#0A2463] shadow-sm hover:-translate-y-2 hover:shadow-xl hover:border-l-[#C5A059] transition-all duration-300 cursor-default group"
+            className="bg-transparent p-7 rounded-2xl border-2 border-[#C5A059] shadow-sm hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-default group relative overflow-hidden"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#0A2463]/8 flex items-center justify-center mb-4 group-hover:bg-[#C5A059]/15 transition-colors">
-              <span className="text-xl font-semibold text-[#0A2463] group-hover:text-[#C5A059] transition-colors">{String(idx + 1).padStart(2, '0')}</span>
+            <div className="relative z-10">
+              <div className="w-8 h-8 rounded-lg bg-transparent/8 flex items-center justify-center mb-4 group-hover:bg-[#C5A059]/15 transition-colors">
+                <span className="text-xl font-semibold text-[#0A2463] group-hover:text-[#C5A059] transition-colors">{String(idx + 1).padStart(2, '0')}</span>
+              </div>
+              <p className="font-medium text-2xl text-[#0A2463] leading-snug">{line}</p>
+              <p className="text-[#C5A059] text-sm mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-medium">
+                {thematicLinesWithDisciplines[line] || 'Áreas relacionadas'}
+              </p>
             </div>
-            <p className="font-medium text-2xl text-[#0A2463] leading-snug">{line}</p>
           </div>
         ))}
       </div>
@@ -788,20 +794,20 @@ const Activities = () => {
       {/* Background decorativo con parallax */}
       <motion.div style={{ y: bgY }} className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#0A2463]/40 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-transparent/40 rounded-full blur-3xl"></div>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#00B4D8]/3 rounded-full blur-3xl"></div>
       </motion.div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="grid grid-cols-2 gap-4 order-2 lg:order-1">
-            {[
-              { icon: <Mic2 className="w-6 h-6 text-[#C5A059]" />, text: 'Charlas magistrales' },
-              { icon: <BadgeCheck className="w-6 h-6 text-[#C5A059]" />, text: 'Feria de innovación en salud' },
-              { icon: <Users className="w-6 h-6 text-[#C5A059]" />, text: 'Poster y presentaciones orales' },
-              { icon: <Trophy className="w-6 h-6 text-[#C5A059]" />, text: 'Desafío de innovación en salud' },
-              { icon: <Settings className="w-6 h-6 text-[#C5A059]" />, text: 'Workshops tecnológicos' },
-              { icon: <Handshake className="w-6 h-6 text-[#C5A059]" />, text: 'Cóctel de consolidación' }
+          {[
+              { icon: <Rocket className="w-10 h-10 text-[#C5A059]" />, text: 'Charlas magistrales' },
+              { icon: <Lightbulb className="w-10 h-10 text-[#C5A059]" />, text: 'Feria de innovación en salud' },
+              { icon: <MousePointerClick className="w-10 h-10 text-[#C5A059]" />, text: 'Poster y presentaciones orales' },
+              { icon: <Trophy className="w-10 h-10 text-[#C5A059]" />, text: 'Desafío de innovación en salud' },
+              { icon: <GraduationCap className="w-10 h-10 text-[#C5A059]" />, text: 'Workshops tecnológicos' },
+              { icon: <UserRoundCheck className="w-10 h-10 text-[#C5A059]" />, text: 'Córtel de consolidación' }
             ].map((item, idx) => (
               <div
                 key={idx}
@@ -823,7 +829,7 @@ const Activities = () => {
               Actividades <br /><span className="text-[#C5A059]">del Congreso</span>
             </h2>
             <p className="text-xl text-slate-400 leading-relaxed font-light">
-              Espacios diseñados para la cocreación, el aprendizaje y el networking estratégico entre referentes de la rehabilitación e innovación.
+              Actividades diseñadas para el intercambio de ideas, co-creación de soluciones, aprendizaje y networking estratégico entre el ecosistema de innovación en salud.
             </p>
           </div>
         </div>
@@ -836,13 +842,13 @@ const Activities = () => {
 // TIMELINE CHALLENGE
 // ─────────────────────────────────────────────
 const TimelineChallenge = () => (
-  <section id="desafio" className="py-24 md:py-32 bg-white overflow-hidden">
+  <section id="desafio" className="py-24 md:py-32 bg-transparent overflow-hidden">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-20">
         <div className="inline-flex items-center gap-2 text-[#0A2463] mb-5">
-          <div className="w-8 h-px bg-[#0A2463]"></div>
+          <div className="w-8 h-px bg-transparent"></div>
           <span className="text-sm font-semibold uppercase tracking-widest">Desafío</span>
-          <div className="w-8 h-px bg-[#0A2463]"></div>
+          <div className="w-8 h-px bg-transparent"></div>
         </div>
         <h2 className="text-4xl md:text-5xl font-semibold text-[#0A2463] mb-6 tracking-tight">
           Desafío de Innovación Abierta<br />
@@ -870,7 +876,7 @@ const TimelineChallenge = () => (
                 {/* Paso */}
                 <div className="flex flex-col items-center w-56 px-2">
                   {/* Nodo */}
-                  <div className="w-12 h-12 rounded-2xl bg-[#0A2463] text-white flex items-center justify-center font-bold text-lg shadow-lg border-4 border-white z-10 shrink-0">
+                  <div className="w-8 h-8 rounded-2xl bg-transparent text-white flex items-center justify-center font-bold text-sm shadow-lg border-2 border-white z-10 shrink-0">
                     {(idx % TIMELINE.length) + 1}
                   </div>
                   {/* Card */}
@@ -894,9 +900,94 @@ const TimelineChallenge = () => (
 );
 
 // ─────────────────────────────────────────────
+// GALLERY
+// ─────────────────────────────────────────────
+const Gallery = () => {
+  const images = [
+    'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775933917/1775143700444_pf34w6.jpg',
+    'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775933917/1775143694129_fk379l.jpg',
+    'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775933916/1774995764401_gvpekd.jpg',
+    'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775933916/1774995749930_rs2epl.jpg',
+    'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775933915/1774618016786_zpjre5.jpg',
+    'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775933916/1774618027931_k56ei1.jpg',
+    'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775933916/1774995742174_itykdu.jpg',
+    'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775933916/1774618030467_gpgvrb.jpg',
+    'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775933915/1774618024126_bl49tj.jpg',
+    'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775933916/1774995766495_oib3cx.jpg',
+    'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775933917/1775143700941_ajxrj1.jpg',
+    'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775933916/1774618026804_qcwpef.jpg'
+  ];
+
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  return (
+    <section className="py-20 bg-transparent">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 text-[#0A2463] mb-5">
+            <div className="w-8 h-px bg-transparent"></div>
+            <span className="text-sm font-semibold uppercase tracking-widest">Galería</span>
+            <div className="w-8 h-px bg-transparent"></div>
+          </div>
+          <h2 className="text-4xl font-semibold text-[#0A2463] tracking-tight">
+            Lanzamiento Desafío de <span className="text-[#00B4D8]">Innovación Abierta</span>
+          </h2>
+        </div>
+
+        <div
+          className="relative overflow-hidden"
+          style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)' }}
+        >
+          <div className="track-scrollable pb-4 w-full">
+            <div className="flex gallery-track w-max">
+              {[...images, ...images, ...images].map((src, idx) => (
+                <div 
+                  key={idx}
+                  className="shrink-0 w-72 mx-3 cursor-pointer group"
+                  onClick={() => setSelectedImage(src)}
+                >
+                  <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-lg group-hover:shadow-2xl transition-all">
+                    <img
+                      src={src}
+                      alt={`Galería ${idx + 1}`}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {selectedImage && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90"
+          onClick={() => setSelectedImage(null)}
+        >
+          <button 
+            className="absolute top-4 right-4 text-white/70 hover:text-white text-4xl"
+            onClick={() => setSelectedImage(null)}
+          >
+            ×
+          </button>
+          <img
+            src={selectedImage}
+            alt="Imagen ampliada"
+            className="max-w-full max-h-[90vh] object-contain"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+      )}
+    </section>
+  );
+};
+
+// ─────────────────────────────────────────────
 // SPEAKERS — con Parallax en el fondo
 // ─────────────────────────────────────────────
-const SpeakersSection = () => {
+const SpeakersSection = ({ onSelectSpeaker }: { onSelectSpeaker: (speaker: Speaker) => void }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const bgY = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
@@ -937,12 +1028,16 @@ const SpeakersSection = () => {
                   ...SPEAKERS.filter(s => s.id.startsWith('k')),
                   ...SPEAKERS.filter(s => s.id.startsWith('k'))
                 ].map((speaker, idx) => (
-                  <div key={idx} className="group shrink-0 w-64 mx-4">
+                  <div 
+                    key={idx} 
+                    className="group shrink-0 w-64 mx-4 cursor-pointer"
+                    onClick={() => onSelectSpeaker(speaker)}
+                  >
                     <div className="w-full aspect-square rounded-[1.5rem] overflow-hidden mb-5 border-2 border-white/10 group-hover:border-[#C5A059] transition-all duration-500 shadow-2xl">
                       <img
                         src={speaker.image}
                         alt={speaker.name}
-                        className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700"
+                        className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
                       />
                     </div>
                     <h4 className="font-semibold text-xl leading-tight mb-2 text-white group-hover:text-[#C5A059] transition-colors">{speaker.name}</h4>
@@ -954,27 +1049,41 @@ const SpeakersSection = () => {
           </div>
         </div>
 
-        {/* Referentes nacionales */}
+        {/* Carrusel Referentes Nacionales */}
         <div className="pt-14 border-t border-white/10">
-          <h2 className="text-3xl font-semibold mb-14 tracking-tight">
-            Referentes <span className="text-white">nacionales</span>
+          <h2 className="text-3xl font-semibold mb-10 tracking-tight">
+            Referentes <span className="text-[#C5A059]">Nacionales</span>
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {SPEAKERS.filter(s => s.id.startsWith('n')).map(speaker => (
-              <div key={speaker.id} className="group flex gap-5 items-center bg-white/5 hover:bg-white/10 p-4 rounded-2xl border border-white/5 hover:border-[#C5A059]/30 transition-all">
-                <div className="w-16 h-16 flex-shrink-0 rounded-xl overflow-hidden border border-white/10 grayscale group-hover:grayscale-0 transition-all duration-500 shadow-lg">
-                  <img
-                    src={speaker.image}
-                    alt={speaker.name}
-                    className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
-                  />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white text-lg leading-tight group-hover:text-[#C5A059] transition-colors mb-1">{speaker.name}</h4>
-                  <p className="text-sm text-slate-400 uppercase tracking-wider leading-relaxed">{speaker.role}</p>
-                </div>
+          <div
+            className="relative overflow-hidden"
+            style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)' }}
+          >
+            <div className="track-scrollable pb-4 w-full">
+              <div className="flex speakers-track w-max">
+                {[
+                  ...SPEAKERS.filter(s => s.id.startsWith('n')),
+                  ...SPEAKERS.filter(s => s.id.startsWith('n')),
+                  ...SPEAKERS.filter(s => s.id.startsWith('n')),
+                  ...SPEAKERS.filter(s => s.id.startsWith('n'))
+                ].map((speaker, idx) => (
+                  <div 
+                    key={idx} 
+                    className="group shrink-0 w-64 mx-4 cursor-pointer"
+                    onClick={() => onSelectSpeaker(speaker)}
+                  >
+                    <div className="w-full aspect-square rounded-[1.5rem] overflow-hidden mb-5 border-2 border-white/10 group-hover:border-[#C5A059] transition-all duration-500 shadow-2xl">
+                      <img
+                        src={speaker.image}
+                        alt={speaker.name}
+                        className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
+                      />
+                    </div>
+                    <h4 className="font-semibold text-xl leading-tight mb-2 text-white group-hover:text-[#C5A059] transition-colors">{speaker.name}</h4>
+                    <p className="text-lg text-cyan-400 font-medium leading-relaxed">{speaker.role}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </div>
@@ -986,13 +1095,13 @@ const SpeakersSection = () => {
 // REGISTRATION
 // ─────────────────────────────────────────────
 const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void }) => (
-  <section id="registro" className="py-24 md:py-32 bg-[#F8FAFC]">
+  <section id="registro" className="py-24 md:py-32 bg-transparent">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-16">
         <div className="inline-flex items-center gap-2 text-[#0A2463] mb-5">
-          <div className="w-8 h-px bg-[#0A2463]"></div>
+          <div className="w-8 h-px bg-transparent"></div>
           <span className="text-sm font-semibold uppercase tracking-widest">Registro</span>
-          <div className="w-8 h-px bg-[#0A2463]"></div>
+          <div className="w-8 h-px bg-transparent"></div>
         </div>
         <h2 className="text-5xl font-semibold text-[#0A2463] mb-4 tracking-tight">
           Inscríbete <span className="text-[#00B4D8]">al Congreso</span>
@@ -1004,7 +1113,7 @@ const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') 
 
       <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
         {/* Comunidad USS */}
-        <div className="bg-[#0A2463] text-white rounded-3xl p-10 relative overflow-hidden group shadow-2xl transition-all hover:-translate-y-2 flex flex-col">
+        <div className="bg-transparent text-white rounded-3xl p-10 relative overflow-hidden group shadow-2xl transition-all hover:-translate-y-2 flex flex-col">
           <div className="absolute -right-12 -top-12 w-48 h-48 bg-[#C5A059]/10 rounded-full blur-3xl group-hover:bg-[#C5A059]/20 transition-all"></div>
           <div className="absolute top-0 left-0 right-0 h-1 uss-gradient-bar"></div>
           <div className="relative z-10 flex-1 flex flex-col">
@@ -1012,7 +1121,7 @@ const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') 
               <h3 className="text-2xl font-semibold mb-1">Comunidad USS</h3>
               <p className="text-[#C5A059] font-medium text-sm uppercase tracking-widest">Estudiantes, Académicos y Egresados</p>
             </div>
-            <div className="text-5xl font-black mb-8 text-[#C5A059]">Gratis</div>
+            <div className="text-5xl font-black mb-8 text-[#C5A059]">$30.000</div>
             <ul className="space-y-3.5 mb-10 flex-1">
               {['Acceso total a charlas magistrales', 'Certificado de asistencia digital', 'Acceso a feria de innovación', 'Coffee break incluido'].map((item, idx) => (
                 <li key={idx} className="flex items-center gap-3">
@@ -1033,21 +1142,21 @@ const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') 
         </div>
 
         {/* Público General */}
-        <div className="bg-white rounded-3xl p-10 border-2 border-slate-100 shadow-xl transition-all hover:-translate-y-2 flex flex-col">
+        <div className="bg-transparent/80 backdrop-blur-sm rounded-3xl p-10 border-2 border-white/20 shadow-xl transition-all hover:-translate-y-2 flex flex-col">
           <div className="flex-1 flex flex-col">
             <div className="mb-7">
               <h3 className="text-2xl font-semibold text-[#0A2463] mb-1">Público General</h3>
               <p className="text-slate-400 font-medium text-sm uppercase tracking-widest">Profesionales y Emprendedores</p>
             </div>
             <div className="flex items-baseline gap-2 mb-8">
-              <span className="text-5xl font-black text-[#0A2463]">$50.000</span>
+              <span className="text-5xl font-black text-[#0A2463]">$60.000</span>
               <span className="text-base font-normal text-slate-400">CLP</span>
             </div>
             <ul className="space-y-3.5 mb-10 flex-1">
               {['Acceso total a charlas magistrales', 'Certificado de asistencia impreso', 'Pack de bienvenida', 'Acceso a workshops técnicos', 'Coffee break y Almuerzo'].map((item, idx) => (
                 <li key={idx} className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#0A2463]/10 border border-[#0A2463]/30 flex items-center justify-center flex-shrink-0">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#0A2463]"></div>
+                  <div className="w-5 h-5 rounded-full bg-transparent/10 border border-[#0A2463]/30 flex items-center justify-center flex-shrink-0">
+                    <div className="w-1.5 h-1.5 rounded-full bg-transparent"></div>
                   </div>
                   <span className="text-base font-medium text-slate-600">{item}</span>
                 </li>
@@ -1055,7 +1164,7 @@ const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') 
             </ul>
             <button
               onClick={() => onOpenModal('general')}
-              className="w-full bg-[#0A2463] text-white py-4 rounded-xl font-black text-base hover:bg-[#C5A059] hover:text-[#0A2463] transition-all uppercase tracking-widest"
+              className="w-full bg-transparent text-white py-4 rounded-xl font-black text-base hover:bg-[#C5A059] hover:text-[#0A2463] transition-all uppercase tracking-widest"
             >
               COMPRAR ENTRADA
             </button>
@@ -1070,7 +1179,7 @@ const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') 
 // PARTICIPATING COMPANIES
 // ─────────────────────────────────────────────
 const ParticipatingCompanies = () => (
-  <section className="py-20 bg-white border-t border-slate-100">
+  <section className="py-20 bg-transparent border-t border-white/10">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-14">
         <p className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-400 mb-2">Con el apoyo de</p>
@@ -1079,13 +1188,13 @@ const ParticipatingCompanies = () => (
         </h2>
       </div>
 
-      {/* Fisiomed — Sponsor Destacado */}
+      {/* Fisiomed — Sponsor Principal */}
       <div className="flex justify-center mb-12">
         <div className="flex flex-col items-center gap-3">
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00B4D8] border border-[#00B4D8]/40 px-3 py-1 rounded-full">Sponsor Principal</span>
           <div className="grayscale hover:grayscale-0 transition-all duration-500 opacity-60 hover:opacity-100 cursor-pointer">
             <img
-              src="https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772733303/LOGO-FISIOMED_editado-chico-300x100_qve6m4.png"
+              src="https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775939063/LOGO-FISIOMED_editado-chico-300x100_qve6m4.png"
               alt="Fisiomed"
               className="h-48 md:h-72 object-contain"
               referrerPolicy="no-referrer"
@@ -1104,9 +1213,9 @@ const ParticipatingCompanies = () => (
       {/* Resto de empresas */}
       <div className="flex flex-wrap justify-center items-center gap-14 md:gap-24">
         {[
-          { name: 'BTL', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772717831/cq5dam.web.320.320_xhmhy4.jpg' },
+          { name: 'BTL', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775938609/cq5dam.web.320.320_xhmhy4.png' },
+          { name: 'Teletón', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775928960/teleton-blanco-horizontal_yuj3em.svg' },
           { name: 'Kinesix XR', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772717804/logo-kinesix-xr_qsqg2k.webp' },
-          { name: 'Graffos', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772718355/images_1_gfweta.png' },
           { name: 'Clínica MEDS', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772919726/meds_fifqeh.jpg', isLarge: true }
         ].map((company, idx) => (
           <div key={idx} className={`flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-400 opacity-50 hover:opacity-100 cursor-pointer ${company.isLarge ? 'h-24 md:h-32' : 'h-12 md:h-16'}`}>
@@ -1127,23 +1236,103 @@ const ParticipatingCompanies = () => (
 // FOOTER
 // ─────────────────────────────────────────────
 const Footer = () => (
-  <footer className="bg-[#0A2463] text-white py-16 border-t border-white/5 relative overflow-hidden">
-    <div className="absolute top-0 left-0 right-0 h-1 uss-gradient-bar"></div>
-    <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-[#C5A059]/5 rounded-full blur-3xl pointer-events-none"></div>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-      <div className="flex justify-center items-center gap-6 mb-7">
-        <img src="https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772040104/descarga_rwchuc.jpg" className="h-14 rounded-xl" alt="USS" />
+  <footer className="bg-[#0D1B2A] text-white">
+    {/* Main footer content */}
+    <div className="container-lg py-12">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+        {/* Column 1: Universidad */}
+        <div>
+          <h3 className="text-[#C5A059] font-semibold text-sm uppercase tracking-wider mb-4">Universidad</h3>
+          <ul className="space-y-2">
+            <li><a href="https://www.uss.cl/institucion/historia/" className="text-white/70 hover:text-white text-sm transition-colors">Historia</a></li>
+            <li><a href="https://www.uss.cl/institucion/conocenos-uss/" className="text-white/70 hover:text-white text-sm transition-colors">Misión, Visión, Valores</a></li>
+            <li><a href="https://www.uss.cl/sedes/" className="text-white/70 hover:text-white text-sm transition-colors">Sedes</a></li>
+            <li><a href="https://www.uss.cl/acreditacion-y-calidad-uss/" className="text-white/70 hover:text-white text-sm transition-colors">Acreditación</a></li>
+            <li><a href="https://investigacion.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Investigación</a></li>
+          </ul>
+        </div>
+
+        {/* Column 2: Estudia en USS */}
+        <div>
+          <h3 className="text-[#C5A059] font-semibold text-sm uppercase tracking-wider mb-4">Estudia en USS</h3>
+          <ul className="space-y-2">
+            <li><a href="https://admision.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Pregrado</a></li>
+            <li><a href="https://advance.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Advance</a></li>
+            <li><a href="https://derechovespertino.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Vespertino</a></li>
+            <li><a href="https://postgrados.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Postgrado</a></li>
+            <li><a href="https://investigacion.uss.cl/doctorados/" className="text-white/70 hover:text-white text-sm transition-colors">Doctorado</a></li>
+          </ul>
+        </div>
+
+        {/* Column 3: Servicios */}
+        <div>
+          <h3 className="text-[#C5A059] font-semibold text-sm uppercase tracking-wider mb-4">Servicios</h3>
+          <ul className="space-y-2">
+            <li><a href="https://reclutamiento.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Sé parte de USS</a></li>
+            <li><a href="https://portalempleo.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Portal empleo</a></li>
+            <li><a href="https://www.uss.cl/workuss" className="text-white/70 hover:text-white text-sm transition-colors">Work USS</a></li>
+            <li><a href="https://ciudaddeportiva.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Club Deportivo</a></li>
+            <li><a href="https://uss.blackboard.com/" className="text-[#C5A059] hover:text-white text-sm font-medium transition-colors">Blackboard</a></li>
+          </ul>
+        </div>
+
+        {/* Column 4: Comunidad */}
+        <div>
+          <h3 className="text-[#C5A059] font-semibold text-sm uppercase tracking-wider mb-4">Comunidad</h3>
+          <ul className="space-y-2">
+            <li><a href="https://preuniversitario.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Preuniversitario</a></li>
+            <li><a href="https://orienta.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Orienta USS</a></li>
+            <li><a href="https://desarrolloestudiantil.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Desarrollo Estudiantil</a></li>
+          </ul>
+        </div>
+
+        {/* Column 5: Contacto */}
+        <div>
+          <h3 className="text-[#C5A059] font-semibold text-sm uppercase tracking-wider mb-4">Contáctanos</h3>
+          <a href="mailto:callcenter@uss.cl" className="text-white/70 hover:text-white text-sm flex items-center gap-2 mb-2">
+            <img src="https://cdn.uss.cl/content/uploads/2024/11/28143454/correo.png" className="w-4 h-4" alt="email" />
+            callcenter@uss.cl
+          </a>
+          <p className="text-white/70 text-sm flex items-center gap-2 mb-4">
+            <img src="https://cdn.uss.cl/content/uploads/2024/11/28143451/phone.png" className="w-4 h-4" alt="phone" />
+            600 771 3000
+          </p>
+          <div className="flex gap-3">
+            <a href="https://www.facebook.com/ComunidadUSS" target="_blank" className="text-white/70 hover:text-[#C5A059]">
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.77,7.46H14.5v-1.9c0-.9.6-1.1,1-1.1h3V.5h-4.33C10.24.5,9.5,3.44,9.5,5.32v2.15h-3v4h3v12h5v-12h3.85l.42-4Z"/></svg>
+            </a>
+            <a href="https://twitter.com/USanSebastian" target="_blank" className="text-white/70 hover:text-[#C5A059]">
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://cl.linkedin.com/school/universidad-san-sebastian" target="_blank" className="text-white/70 hover:text-[#C5A059]">
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/user/USanSebastian" target="_blank" className="text-white/70 hover:text-[#C5A059]">
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/usansebastian/" target="_blank" className="text-white/70 hover:text-[#C5A059]">
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.069-4.85.069-3.204 0-3.584-.012-4.849-.069-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+          </div>
+        </div>
       </div>
-      <p className="text-slate-400 max-w-lg mx-auto mb-10 font-medium text-xl tracking-wide leading-relaxed">
-        Facultad de Ciencias de la Rehabilitación y Calidad de Vida.<br />Universidad San Sebastián.
+
+      {/* Logos section */}
+      <div className="border-t border-white/10 mt-12 pt-8">
+        <div className="flex flex-wrap items-center justify-center gap-8">
+          <img src="https://cdn.uss.cl/content/uploads/2025/10/22175619/USShorizontal-tagline-ilumina-blanco.svg" alt="Universidad San Sebastián" className="h-12" />
+          <img src="https://cdn.uss.cl/content/uploads/2025/03/14171051/Acreditaciones-institucionales-2025-pt1.png" alt="Acreditación" className="h-8" />
+          <img src="https://cdn.uss.cl/content/uploads/2025/09/30191037/Acreditaciones-institucionales-2026-pt2.png" alt="Acreditación" className="h-8" />
+          <img src="https://cdn.uss.cl/content/uploads/2025/07/03213550/QM-logo-white.png" alt="QM" className="h-8" />
+        </div>
+      </div>
+    </div>
+
+    {/* Copyright */}
+    <div className="bg-[#0A1425] py-3 text-center">
+      <p className="text-white/50 text-sm">
+        USS · 2026 · <a href="https://www.uss.cl/politicas-de-privacidad-uss/" className="hover:text-white">Políticas de privacidad</a>
       </p>
-      <div className="flex justify-center gap-8 mb-10">
-        <a href="#" className="text-[#C5A059] hover:text-white font-bold text-xl transition-colors tracking-wider uppercase">Instagram</a>
-        <a href="#" className="text-[#C5A059] hover:text-white font-bold text-xl transition-colors tracking-wider uppercase">LinkedIn</a>
-        <a href="#" className="text-[#C5A059] hover:text-white font-bold text-xl transition-colors tracking-wider uppercase">Sitio USS</a>
-      </div>
-      <div className="w-24 h-px bg-white/10 mx-auto mb-8"></div>
-      <p className="text-base text-slate-500 font-medium">© 2026 Universidad San Sebastián · Primera Edición · Santiago, Chile.</p>
     </div>
   </footer>
 );
@@ -1157,6 +1346,8 @@ export default function App() {
     type: null
   });
 
+  const [selectedSpeaker, setSelectedSpeaker] = useState<Speaker | null>(null);
+
   const openModal = (type: 'uss' | 'general') => {
     setModalConfig({ isOpen: true, type });
   };
@@ -1167,6 +1358,19 @@ export default function App() {
 
   return (
     <div className="min-h-screen font-body selection:bg-[#C5A059]/30 selection:text-[#0A2463]">
+      {/* Video de fondo global fijo */}
+      <div id="global-video-container" className="fixed inset-0 -z-10">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          className="w-full h-full object-cover"
+          src="https://res.cloudinary.com/dfvfy8tqk/video/upload/v1773079766/Multimedia1_ekhcsy.mp4"
+        />
+        <div id="global-video-overlay" className="absolute inset-0 bg-[#040d1a]/40 transition-colors duration-500" />
+      </div>
       <style>{`
         .track-scrollable {
           overflow-x: auto;
@@ -1199,7 +1403,8 @@ export default function App() {
       <ThematicLines />
       <Activities />
       <TimelineChallenge />
-      <SpeakersSection />
+      <Gallery />
+      <SpeakersSection onSelectSpeaker={setSelectedSpeaker} />
       <Registration onOpenModal={openModal} />
       <ParticipatingCompanies />
       <Footer />
@@ -1210,6 +1415,15 @@ export default function App() {
         type={modalConfig.type}
         onSwitchType={(newType) => setModalConfig({ isOpen: true, type: newType })}
       />
+
+      {selectedSpeaker && (
+        <AnimatePresence>
+          <SpeakerModal
+            speaker={selectedSpeaker}
+            onClose={() => setSelectedSpeaker(null)}
+          />
+        </AnimatePresence>
+      )}
     </div>
   );
 }

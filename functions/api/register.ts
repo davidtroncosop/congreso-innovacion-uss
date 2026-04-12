@@ -2,6 +2,7 @@ export interface Env {
   DB: D1Database;
   SENDGRID_API_KEY: string;
   FROM_EMAIL: string;
+  GOOGLE_SHEETS_URL: string;
 }
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
@@ -31,6 +32,20 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
     if (!result.success) {
       throw new Error("Error ejecutando D1 query");
+    }
+
+    // Enviar a Google Sheets
+    if (context.env.GOOGLE_SHEETS_URL) {
+      try {
+        await fetch(context.env.GOOGLE_SHEETS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, institution, type, location }),
+          redirect: "follow"
+        });
+      } catch (e: any) {
+        console.error("Google Sheets Error:", e.message);
+      }
     }
 
     // Enviar correo de confirmación con QR (SendGrid)

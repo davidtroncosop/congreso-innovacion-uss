@@ -4,6 +4,7 @@ export interface Speaker {
   name: string;
   role: string;
   image: string;
+  bio?: string;
 }
 
 export interface Axis {
