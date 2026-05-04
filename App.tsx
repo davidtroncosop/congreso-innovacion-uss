@@ -103,7 +103,7 @@ const RegistrationModal = ({ isOpen, onClose, type, onSwitchType }: { isOpen: bo
 
         {step === 'form' ? (
           <>
-            <h3 className="text-2xl font-semibold text-white mb-2">
+            <h3 className="text-2xl font-normal text-white mb-2">
               {type === 'uss' ? 'Inscripción Comunidad USS' : 'Inscripción Público General'}
             </h3>
             <p className="text-white/60 mb-6">
@@ -172,7 +172,7 @@ const RegistrationModal = ({ isOpen, onClose, type, onSwitchType }: { isOpen: bo
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#C5A059] hover:bg-[#B08D4A] text-[#0D1B2A] font-semibold py-3 rounded-lg transition-colors disabled:opacity-50"
+                className="w-full bg-[#C5A059] hover:bg-[#B08D4A] text-[#0D1B2A] font-normal py-3 rounded-lg transition-colors disabled:opacity-50"
               >
                 {loading ? 'Inscribiendo...' : 'Inscribirse'}
               </button>
@@ -183,11 +183,11 @@ const RegistrationModal = ({ isOpen, onClose, type, onSwitchType }: { isOpen: bo
             <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
               <Check size={32} className="text-green-400" />
             </div>
-            <h3 className="text-2xl font-semibold text-white mb-2">¡Inscripción exitosa!</h3>
+            <h3 className="text-2xl font-normal text-white mb-2">¡Inscripción exitosa!</h3>
             <p className="text-white/60 mb-6">Recibirás un correo de confirmación pronto.</p>
             <button
               onClick={onClose}
-              className="bg-[#C5A059] hover:bg-[#B08D4A] text-[#0D1B2A] font-semibold px-8 py-3 rounded-lg transition-colors"
+              className="bg-[#C5A059] hover:bg-[#B08D4A] text-[#0D1B2A] font-normal px-8 py-3 rounded-lg transition-colors"
             >
               Cerrar
             </button>
@@ -226,8 +226,8 @@ const SpeakerModal = ({ speaker, onClose }: { speaker: Speaker, onClose: () => v
             />
           </div>
           <div>
-            <h3 className="text-2xl font-semibold text-white mb-1">{speaker.name}</h3>
-            <p className="text-[#00B4D8] font-medium mb-4">{speaker.role}</p>
+            <h3 className="text-2xl font-normal text-white mb-1">{speaker.name}</h3>
+            <p className="text-[#00B4D8] font-normal mb-4">{speaker.role}</p>
             {speaker.bio ? (
               <p className="text-white/80 leading-relaxed">{speaker.bio}</p>
             ) : (
@@ -249,7 +249,7 @@ const Navbar = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => voi
   const [activeSection, setActiveSection] = useState("");
 
   const menuItems = [
-    { name: 'Dirigido a', id: 'publico' },
+    { name: 'Audiencia', id: 'publico' },
     { name: 'Desafío', id: 'desafio' },
     { name: 'Temáticas', id: 'tematicas' },
     { name: 'Actividades', id: 'actividades' },
@@ -300,10 +300,10 @@ const Navbar = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => voi
           <div className="flex items-center gap-4">
             <img src="https://cdn.uss.cl/content/uploads/2025/10/22175619/USShorizontal-tagline-ilumina-blanco.svg" alt="USS Logo" className="h-9 md:h-11" />
             <div className="w-px h-8 bg-white/30 hidden md:block"></div>
-            <span className="hidden md:block text-white font-bold text-sm tracking-tight leading-tight">
+            <span className="hidden md:block text-white font-normal text-sm tracking-tight leading-tight">
               Congreso<br />
               Fronteras en <span className="text-[#C5A059]">Innovación</span><br />
-              <span className="text-white/70 font-medium">2026</span>
+              <span className="text-white/70 font-normal">2026</span>
             </span>
           </div>
 
@@ -313,7 +313,7 @@ const Navbar = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => voi
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={(e) => handleNavClick(e, item.id)}
-                className={`px-4 py-2 rounded-md justify-center text-sm font-semibold transition-all flex items-center gap-1 ${activeSection === item.id
+                className={`px-4 py-2 rounded-md justify-center text-sm font-normal transition-all flex items-center gap-1 ${activeSection === item.id
                   ? 'bg-[#3b82f6] text-white shadow-sm'
                   : 'text-white hover:text-white hover:bg-white/10'
                   }`}
@@ -324,7 +324,7 @@ const Navbar = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => voi
             ))}
             <button
               onClick={() => onOpenModal('uss')}
-              className="ml-4 bg-[#C5A059] text-white px-5 py-2 rounded-md font-bold text-sm hover:bg-[#b4904a] transition-all shadow-md shadow-[#C5A059]/20 uppercase tracking-wide"
+              className="ml-4 bg-[#C5A059] text-white px-5 py-2 rounded-md font-normal text-sm hover:bg-[#b4904a] transition-all shadow-md shadow-[#C5A059]/20 uppercase tracking-wide"
             >
               Inscribirse
             </button>
@@ -344,7 +344,7 @@ const Navbar = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => voi
               key={item.id}
               href={`#${item.id}`}
               onClick={(e) => handleNavClick(e, item.id)}
-              className={`px-4 py-3 rounded-md text-base font-bold transition-colors ${activeSection === item.id
+              className={`px-4 py-3 rounded-md text-base font-normal transition-colors ${activeSection === item.id
                 ? 'bg-[#3b82f6] text-white'
                 : 'text-slate-700 hover:bg-slate-50'
                 }`}
@@ -354,7 +354,7 @@ const Navbar = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => voi
           ))}
           <button
             onClick={() => { setIsMenuOpen(false); onOpenModal('uss'); }}
-            className="w-full max-w-xs bg-[#C5A059] text-[#0A2463] py-4 rounded-xl font-black text-lg uppercase tracking-widest"
+            className="w-full max-w-xs bg-[#C5A059] text-[#0A2463] py-4 rounded-xl font-normal text-lg uppercase tracking-widest"
           >
             INSCRIBIRSE
           </button>
@@ -396,9 +396,9 @@ const Countdown = () => {
       ].map((item, idx) => (
         <div key={idx} className="flex flex-col items-center gap-2">
           <div className="w-full aspect-square bg-transparent/80 border border-[#C5A059]/30 rounded-2xl flex items-center justify-center shadow-xl">
-            <span className="text-2xl md:text-3xl font-black text-[#C5A059] tabular-nums">{item.value.toString().padStart(2, '0')}</span>
+            <span className="text-2xl md:text-3xl font-normal text-[#C5A059] tabular-nums">{item.value.toString().padStart(2, '0')}</span>
           </div>
-          <span className="text-base uppercase font-bold tracking-widest text-slate-400">{item.label}</span>
+          <span className="text-base uppercase font-normal tracking-widest text-slate-400">{item.label}</span>
         </div>
       ))}
     </div>
@@ -561,14 +561,14 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
         <div className="max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: 'easeOut' }}>
             {/* Badge */}
-            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-[#C5A059]/40 bg-[#C5A059]/10 backdrop-blur-sm text-[#C5A059] font-bold text-xs tracking-[0.2em] uppercase mb-10">
+            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-[#C5A059]/40 bg-[#C5A059]/10 backdrop-blur-sm text-[#C5A059] font-normal text-xs tracking-[0.2em] uppercase mb-10">
               <span className="w-1.5 h-1.5 bg-[#C5A059] rounded-full animate-pulse"></span>
               Primera Edición
             </div>
 
             {/* Título */}
             <div className="mb-10">
-              <p className="text-lg md:text-xl text-white/70 font-medium mb-2">Congreso Internacional</p>
+              <p className="text-lg md:text-xl text-white/70 font-normal mb-2">Congreso Internacional</p>
               <img
                 src="https://res.cloudinary.com/dfvfy8tqk/image/upload/v1774487408/logo-fronteras-blanco_g3eogf.svg"
                 alt="Fronteras en Innovación"
@@ -580,10 +580,10 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
             <div className="bg-[#1e293b]/60 backdrop-blur-md rounded-xl p-5 lg:py-5 lg:px-7 flex items-start w-full max-w-xl shadow-lg mb-10">
               <div className="w-[3px] self-stretch min-h-[50px] bg-[#00B4D8] mr-4 lg:mr-5 rounded-full"></div>
               <div className="flex flex-col gap-1">
-                <p className="text-lg md:text-xl text-white font-medium leading-tight">
+                <p className="text-lg md:text-xl text-white font-normal leading-tight">
                   Facultad de Ciencias de la Rehabilitación y Calidad de Vida
                 </p>
-                <p className="text-lg md:text-xl text-white/60 font-medium leading-tight">
+                <p className="text-lg md:text-xl text-white/60 font-normal leading-tight">
                   Universidad San Sebastián
                 </p>
               </div>
@@ -591,7 +591,7 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
 
             {/* Fecha */}
             <div className="mb-12">
-              <div className="inline-flex items-center gap-3 text-[#00B4D8] font-semibold text-lg md:text-xl border border-[#00B4D8]/20 bg-[#00B4D8]/10 px-5 py-2.5 rounded-xl backdrop-blur-sm">
+              <div className="inline-flex items-center gap-3 text-[#00B4D8] font-normal text-lg md:text-xl border border-[#00B4D8]/20 bg-[#00B4D8]/10 px-5 py-2.5 rounded-xl backdrop-blur-sm">
                 <span className="material-symbols-outlined text-xl">calendar_month</span>
                 22–23 de Octubre 2026 &nbsp;·&nbsp; Santiago, Chile
               </div>
@@ -603,7 +603,7 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
                 {/* Botón metallic glow */}
                 <button
                   onClick={() => onOpenModal('uss')}
-                  className="relative group px-12 py-5 rounded-xl font-black text-xl uppercase tracking-widest overflow-hidden transition-all duration-300 hover:scale-105"
+                  className="relative group px-12 py-5 rounded-xl font-normal text-xl uppercase tracking-widest overflow-hidden transition-all duration-300 hover:scale-105"
                   style={{ color: '#0A2463' }}
                 >
                   <span className="absolute inset-0 rounded-xl"
@@ -619,7 +619,7 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
                   <span className="relative z-10">INSCRIBIRSE AQUÍ</span>
                 </button>
               </div>
-              <p className="text-slate-400 font-semibold text-base">
+              <p className="text-slate-400 font-normal text-base">
                 <span className="text-white">Entrada General: $60.000</span>
                 <span className="mx-3 opacity-30">|</span>
                 <span className="text-[#00B4D8]">Comunidad USS: $30.000</span>
@@ -637,7 +637,7 @@ const Hero = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') => void 
         style={{ opacity: textOpacity }}
       >
         <div className="w-px h-10 bg-gradient-to-b from-transparent to-[#C5A059]/60"></div>
-        <span className="text-[#C5A059] text-xs uppercase font-bold tracking-widest opacity-60">Scroll</span>
+        <span className="text-[#C5A059] text-xs uppercase font-normal tracking-widest opacity-60">Scroll</span>
       </motion.div>
     </section >
   );
@@ -660,14 +660,14 @@ const EventCountdownSection = () => (
           <div className="flex flex-col gap-3 min-w-[280px]">
             <div className="flex items-center gap-2 text-[#C5A059]">
               <span className="material-symbols-outlined text-xl">location_on</span>
-              <span className="font-semibold tracking-widest uppercase text-sm">Sede del Evento</span>
+              <span className="font-normal tracking-widest uppercase text-sm">Sede del Evento</span>
             </div>
             <div className="text-white">
-              <p className="font-semibold text-xl leading-tight text-white mb-1">
+              <p className="font-normal text-xl leading-tight text-white mb-1">
                 Universidad San Sebastián <br />
-                <span className="text-[#00B4D8] font-bold text-lg">Sede Bellavista</span>
+                <span className="text-[#00B4D8] font-normal text-lg">Sede Bellavista</span>
               </p>
-              <p className="text-slate-300 text-sm mt-2 font-medium bg-white/5 py-1.5 px-3 rounded-full border border-white/10 inline-block backdrop-blur-sm">
+              <p className="text-slate-300 text-sm mt-2 font-normal bg-white/5 py-1.5 px-3 rounded-full border border-white/10 inline-block backdrop-blur-sm">
                 Bellavista 7, Recoleta, Región Metropolitana
               </p>
             </div>
@@ -715,9 +715,9 @@ const Audience = () => {
             <RevealOnScroll direction="left">
               <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
                 <div className="w-8 h-px bg-[#C5A059]"></div>
-                <span className="text-sm font-semibold uppercase tracking-widest">Audiencia</span>
+                <span className="text-sm font-normal uppercase tracking-widest">Audiencia</span>
               </div>
-              <h2 className="text-5xl md:text-6xl font-semibold mb-10 tracking-tight leading-tight">
+              <h2 className="text-5xl md:text-6xl font-normal mb-10 tracking-tight leading-tight">
                 ¿A quién va<br />
                 <span className="text-[#C5A059]">dirigido?</span>
               </h2>
@@ -725,19 +725,19 @@ const Audience = () => {
             <RevealOnScroll direction="left" delay={0.1}>
               <div className="space-y-7">
                 <div>
-                  <h3 className="text-white font-bold text-base uppercase tracking-wider mb-1">Académicos de la Facultad</h3>
+                  <h3 className="text-white font-normal text-base uppercase tracking-wider mb-1">Académicos de la Facultad</h3>
                   <p className="text-white/60 text-base leading-relaxed">Kinesiólogos/as · Terapeutas Ocupacionales · Fonoaudiólogos/as · Nutricionistas · Licenciados en Ciencias de la Actividad Física</p>
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-base uppercase tracking-wider mb-1">Profesionales de Salud</h3>
+                  <h3 className="text-white font-normal text-base uppercase tracking-wider mb-1">Profesionales de Salud</h3>
                   <p className="text-white/60 text-base leading-relaxed">Médicos/as · Enfermeros/as · Profesionales de la salud interesados en rehabilitación integral</p>
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-base uppercase tracking-wider mb-1">Innovación, Diseño y Tecnología</h3>
+                  <h3 className="text-white font-normal text-base uppercase tracking-wider mb-1">Innovación, Diseño y Tecnología</h3>
                   <p className="text-white/60 text-base leading-relaxed">Ingenieros/as · Arquitectos/as</p>
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-base uppercase tracking-wider mb-1">Academia y Emprendimiento</h3>
+                  <h3 className="text-white font-normal text-base uppercase tracking-wider mb-1">Academia y Emprendimiento</h3>
                   <p className="text-white/60 text-base leading-relaxed">Investigadores · Docentes · Startups del mundo salud-tech</p>
                 </div>
               </div>
@@ -752,7 +752,7 @@ const Audience = () => {
                   <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden border-2 border-white/10 shadow-2xl">
                     <img src={item.img} alt={item.label} className="w-full h-full object-cover" />
                   </div>
-                  <p className="text-center font-medium text-xs text-[#00B4D8] uppercase tracking-widest">{item.label}</p>
+                  <p className="text-center font-normal text-xs text-[#00B4D8] uppercase tracking-widest">{item.label}</p>
                 </div>
               </RevealOnScroll>
             ))}
@@ -789,9 +789,9 @@ const ThematicLines = () => (
         <RevealOnScroll direction="up">
           <div className="inline-flex items-center gap-2 text-[#C5A059] mb-4">
             <div className="w-8 h-px bg-[#C5A059]"></div>
-            <span className="text-sm font-semibold uppercase tracking-widest">Contenido</span>
+            <span className="text-sm font-normal uppercase tracking-widest">Contenido</span>
           </div>
-          <h2 className="text-5xl font-semibold text-white tracking-tight">
+          <h2 className="text-5xl font-normal text-white tracking-tight">
             Líneas <span className="text-[#C5A059]">temáticas</span>
           </h2>
         </RevealOnScroll>
@@ -804,10 +804,10 @@ const ThematicLines = () => (
             >
               <div className="relative z-10">
                 <div className="w-8 h-8 rounded-lg bg-[#C5A059]/10 flex items-center justify-center mb-4 group-hover:bg-[#C5A059]/15 transition-colors">
-                  <span className="text-xl font-semibold text-[#C5A059] transition-colors">{String(idx + 1).padStart(2, '0')}</span>
+                  <span className="text-xl font-normal text-[#C5A059] transition-colors">{String(idx + 1).padStart(2, '0')}</span>
                 </div>
-                <p className="font-medium text-2xl text-white leading-snug">{line}</p>
-                <p className="text-[#C5A059] text-sm mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-medium">
+                <p className="font-normal text-2xl text-white leading-snug">{line}</p>
+                <p className="text-[#C5A059] text-sm mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-normal">
                   {thematicLinesWithDisciplines[line] || 'Áreas relacionadas'}
                 </p>
               </div>
@@ -854,7 +854,7 @@ const Activities = () => {
                   <div className="w-10 h-10 rounded-xl bg-[#C5A059]/10 flex items-center justify-center">
                     {item.icon}
                   </div>
-                  <span className="font-medium text-xl leading-snug text-slate-200">{item.text}</span>
+                  <span className="font-normal text-xl leading-snug text-slate-200">{item.text}</span>
                 </div>
               </RevealOnScroll>
             ))}
@@ -863,9 +863,9 @@ const Activities = () => {
             <RevealOnScroll direction="right">
               <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
               <div className="w-8 h-px bg-[#C5A059]"></div>
-              <span className="text-sm font-semibold uppercase tracking-widest">Programa</span>
+              <span className="text-sm font-normal uppercase tracking-widest">Programa</span>
             </div>
-            <h2 className="text-5xl md:text-6xl font-semibold mb-8 tracking-tight leading-tight">
+            <h2 className="text-5xl md:text-6xl font-normal mb-8 tracking-tight leading-tight">
               Actividades <br /><span className="text-[#C5A059]">del Congreso</span>
             </h2>
             <p className="text-xl text-slate-400 leading-relaxed font-light">
@@ -891,15 +891,15 @@ const TimelineChallenge = () => {
       <div className="text-center mb-20">
         <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
           <div className="w-8 h-px bg-[#C5A059]"></div>
-          <span className="text-sm font-semibold uppercase tracking-widest">Desafío</span>
+          <span className="text-sm font-normal uppercase tracking-widest">Desafío</span>
           <div className="w-8 h-px bg-[#C5A059]"></div>
         </div>
-        <h2 className="text-4xl md:text-5xl font-semibold text-white mb-6 tracking-tight">
+        <h2 className="text-4xl md:text-5xl font-normal text-white mb-6 tracking-tight">
           Desafío de Innovación Abierta<br />
           <span className="text-[#00B4D8]">Teletón – USS</span>
         </h2>
         <div className="max-w-3xl mx-auto p-8 border-2 border-[#00B4D8]/30 rounded-3xl bg-[#00B4D8]/5 backdrop-blur-sm">
-          <p className="text-xl text-white/80 font-medium leading-relaxed">
+          <p className="text-xl text-white/80 font-normal leading-relaxed">
             Desafío para estudiantes USS a nivel nacional para el desarrollo de soluciones territoriales del proceso de rehabilitación e inclusión.
           </p>
         </div>
@@ -927,8 +927,8 @@ const TimelineChallenge = () => {
                   </div>
                   {/* Card */}
                   <div className="mt-4 bg-[#0D1B2A]/80 backdrop-blur-sm border border-white/10 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all rounded-2xl p-5 text-center w-full cursor-default">
-                    <p className="text-[#00B4D8] font-semibold text-xs uppercase tracking-widest mb-1">{step.month}</p>
-                    <h4 className="font-semibold text-white text-base mb-2 leading-tight">{step.title}</h4>
+                    <p className="text-[#00B4D8] font-normal text-xs uppercase tracking-widest mb-1">{step.month}</p>
+                    <h4 className="font-normal text-white text-base mb-2 leading-tight">{step.title}</h4>
                     <p className="text-sm text-white/60 leading-relaxed">{step.desc}</p>
                   </div>
                 </div>
@@ -974,10 +974,10 @@ const Gallery = () => {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
             <div className="w-8 h-px bg-[#C5A059]"></div>
-            <span className="text-sm font-semibold uppercase tracking-widest">Galería</span>
+            <span className="text-sm font-normal uppercase tracking-widest">Galería</span>
             <div className="w-8 h-px bg-[#C5A059]"></div>
           </div>
-          <h2 className="text-4xl font-semibold text-white tracking-tight">
+          <h2 className="text-4xl font-normal text-white tracking-tight">
             Lanzamiento Desafío de <span className="text-[#00B4D8]">Innovación Abierta</span>
           </h2>
         </div>
@@ -1058,10 +1058,10 @@ const SpeakersSection = ({ onSelectSpeaker }: { onSelectSpeaker: (speaker: Speak
         <div className="mb-20">
           <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
             <div className="w-8 h-px bg-[#C5A059]"></div>
-            <span className="text-sm font-semibold uppercase tracking-widest">Conferencistas</span>
+            <span className="text-sm font-normal uppercase tracking-widest">Speakers</span>
           </div>
-          <h2 className="text-5xl font-semibold mb-14 tracking-tight">
-            Keynote <span className="text-[#C5A059]">Speakers</span>
+          <h2 className="text-3xl font-normal mb-14 tracking-tight">
+            Referentes <span className="text-[#C5A059]">Internacionales</span>
           </h2>
           {/* Carrusel infinito keynote */}
           <div
@@ -1088,8 +1088,8 @@ const SpeakersSection = ({ onSelectSpeaker }: { onSelectSpeaker: (speaker: Speak
                         className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
                       />
                     </div>
-                    <h4 className="font-semibold text-xl leading-tight mb-2 text-white group-hover:text-[#C5A059] transition-colors">{speaker.name}</h4>
-                    <p className="text-lg text-[#00B4D8] font-medium leading-relaxed">{speaker.role}</p>
+                    <h4 className="font-normal text-xl leading-tight mb-2 text-white group-hover:text-[#C5A059] transition-colors">{speaker.name}</h4>
+                    <p className="text-lg text-[#00B4D8] font-normal leading-relaxed">{speaker.role}</p>
                   </div>
                 ))}
               </div>
@@ -1099,7 +1099,7 @@ const SpeakersSection = ({ onSelectSpeaker }: { onSelectSpeaker: (speaker: Speak
 
         {/* Carrusel Referentes Nacionales */}
         <div className="pt-14 border-t border-white/10">
-          <h2 className="text-3xl font-semibold mb-10 tracking-tight">
+          <h2 className="text-3xl font-normal mb-10 tracking-tight">
             Referentes <span className="text-[#C5A059]">Nacionales</span>
           </h2>
           <div
@@ -1126,8 +1126,8 @@ const SpeakersSection = ({ onSelectSpeaker }: { onSelectSpeaker: (speaker: Speak
                         className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
                       />
                     </div>
-                    <h4 className="font-semibold text-xl leading-tight mb-2 text-white group-hover:text-[#C5A059] transition-colors">{speaker.name}</h4>
-                    <p className="text-lg text-cyan-400 font-medium leading-relaxed">{speaker.role}</p>
+                    <h4 className="font-normal text-xl leading-tight mb-2 text-white group-hover:text-[#C5A059] transition-colors">{speaker.name}</h4>
+                    <p className="text-lg text-cyan-400 font-normal leading-relaxed">{speaker.role}</p>
                   </div>
                 ))}
               </div>
@@ -1148,10 +1148,10 @@ const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') 
       <div className="text-center mb-16">
         <div className="inline-flex items-center gap-2 text-[#C5A059] mb-5">
           <div className="w-8 h-px bg-[#C5A059]"></div>
-          <span className="text-sm font-semibold uppercase tracking-widest">Registro</span>
+          <span className="text-sm font-normal uppercase tracking-widest">Registro</span>
           <div className="w-8 h-px bg-[#C5A059]"></div>
         </div>
-        <h2 className="text-5xl font-semibold text-white mb-4 tracking-tight">
+        <h2 className="text-5xl font-normal text-white mb-4 tracking-tight">
           Inscríbete <span className="text-[#00B4D8]">al Congreso</span>
         </h2>
         <p className="text-xl text-white/60 max-w-2xl mx-auto leading-relaxed font-light">
@@ -1166,23 +1166,23 @@ const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') 
           <div className="absolute top-0 left-0 right-0 h-1 uss-gradient-bar"></div>
           <div className="relative z-10 flex-1 flex flex-col">
             <div className="mb-7">
-              <h3 className="text-2xl font-semibold mb-1">Comunidad USS</h3>
-              <p className="text-[#C5A059] font-medium text-sm uppercase tracking-widest">Estudiantes, Académicos y Egresados</p>
+              <h3 className="text-2xl font-normal mb-1">Comunidad USS</h3>
+              <p className="text-[#C5A059] font-normal text-sm uppercase tracking-widest">Estudiantes, Académicos y Egresados</p>
             </div>
-            <div className="text-5xl font-black mb-8 text-[#C5A059]">$30.000</div>
+            <div className="text-5xl font-normal mb-8 text-[#C5A059]">$30.000</div>
             <ul className="space-y-3.5 mb-10 flex-1">
               {['Acceso total a charlas magistrales', 'Certificado de asistencia digital', 'Acceso a feria de innovación', 'Coffee break incluido'].map((item, idx) => (
                 <li key={idx} className="flex items-center gap-3">
                   <div className="w-5 h-5 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/60 flex items-center justify-center flex-shrink-0">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></div>
                   </div>
-                  <span className="text-base font-medium opacity-90">{item}</span>
+                  <span className="text-base font-normal opacity-90">{item}</span>
                 </li>
               ))}
             </ul>
             <button
               onClick={() => onOpenModal('uss')}
-              className="w-full bg-[#C5A059] text-[#0A2463] py-4 rounded-xl font-black text-base hover:bg-white transition-all uppercase tracking-widest"
+              className="w-full bg-[#C5A059] text-[#0A2463] py-4 rounded-xl font-normal text-base hover:bg-white transition-all uppercase tracking-widest"
             >
               REGISTRO COMUNIDAD
             </button>
@@ -1193,11 +1193,11 @@ const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') 
         <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-10 border-2 border-white/20 shadow-xl transition-all hover:-translate-y-2 flex flex-col">
           <div className="flex-1 flex flex-col">
             <div className="mb-7">
-              <h3 className="text-2xl font-semibold text-white mb-1">Público General</h3>
-              <p className="text-white/50 font-medium text-sm uppercase tracking-widest">Profesionales y Emprendedores</p>
+              <h3 className="text-2xl font-normal text-white mb-1">Público General</h3>
+              <p className="text-white/50 font-normal text-sm uppercase tracking-widest">Profesionales y Emprendedores</p>
             </div>
             <div className="flex items-baseline gap-2 mb-8">
-              <span className="text-5xl font-black text-white">$60.000</span>
+              <span className="text-5xl font-normal text-white">$60.000</span>
               <span className="text-base font-normal text-white/50">CLP</span>
             </div>
             <ul className="space-y-3.5 mb-10 flex-1">
@@ -1206,13 +1206,13 @@ const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') 
                   <div className="w-5 h-5 rounded-full bg-white/10 border border-white/30 flex items-center justify-center flex-shrink-0">
                     <div className="w-1.5 h-1.5 rounded-full bg-white"></div>
                   </div>
-                  <span className="text-base font-medium text-white/80">{item}</span>
+                  <span className="text-base font-normal text-white/80">{item}</span>
                 </li>
               ))}
             </ul>
             <button
               onClick={() => onOpenModal('general')}
-              className="w-full bg-[#0A2463] text-white py-4 rounded-xl font-black text-base hover:bg-[#C5A059] hover:text-[#0A2463] transition-all uppercase tracking-widest border border-white/20"
+              className="w-full bg-[#0A2463] text-white py-4 rounded-xl font-normal text-base hover:bg-[#C5A059] hover:text-[#0A2463] transition-all uppercase tracking-widest border border-white/20"
             >
               COMPRAR ENTRADA
             </button>
@@ -1227,50 +1227,48 @@ const Registration = ({ onOpenModal }: { onOpenModal: (type: 'uss' | 'general') 
 // PARTICIPATING COMPANIES
 // ─────────────────────────────────────────────
 const ParticipatingCompanies = () => (
-  <section className="py-20 bg-[#0A2463]/50 backdrop-blur-sm border-t border-white/10">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="text-center mb-14">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-400 mb-2">Con el apoyo de</p>
-        <h2 className="text-3xl font-semibold text-white uppercase tracking-tight">
+  <section className="py-24 bg-[#0A2463]/50 backdrop-blur-sm border-t border-white/10">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="text-center mb-16">
+        <p className="text-sm font-normal uppercase tracking-[0.3em] text-white/50 mb-3">Con el apoyo de</p>
+        <h2 className="text-3xl font-normal text-white uppercase tracking-tight">
           Empresas <span className="text-[#00B4D8]">Participantes</span>
         </h2>
       </div>
 
       {/* Fisiomed — Sponsor Principal */}
-      <div className="flex justify-center mb-12">
-        <div className="flex flex-col items-center gap-3">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00B4D8] border border-[#00B4D8]/40 px-3 py-1 rounded-full">Sponsor Principal</span>
-          <div className="grayscale hover:grayscale-0 transition-all duration-500 opacity-60 hover:opacity-100 cursor-pointer">
-            <img
-              src="https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775939063/LOGO-FISIOMED_editado-chico-300x100_qve6m4.png"
-              alt="Fisiomed"
-              className="h-48 md:h-72 object-contain"
-              referrerPolicy="no-referrer"
-            />
-          </div>
+      <div className="flex justify-center mb-16">
+        <div className="flex flex-col items-center gap-5 bg-white/5 backdrop-blur-sm rounded-2xl px-12 py-8 border border-white/10">
+          <span className="text-[10px] font-normal uppercase tracking-[0.3em] text-[#00B4D8] border border-[#00B4D8]/30 px-4 py-1.5 rounded-full">Sponsor Principal</span>
+          <img
+            src="https://res.cloudinary.com/dfvfy8tqk/image/upload/v1776037008/LOGO-FISIOMED_editado-chico-300x100_qve6m4.png"
+            alt="Fisiomed"
+            className="h-20 md:h-28 object-contain"
+            referrerPolicy="no-referrer"
+          />
         </div>
       </div>
 
       {/* Divisor */}
-      <div className="flex items-center gap-4 max-w-lg mx-auto mb-12">
-        <div className="flex-1 h-px bg-slate-100"></div>
-        <span className="text-xs text-slate-300 uppercase tracking-widest font-semibold">También participan</span>
-        <div className="flex-1 h-px bg-slate-100"></div>
+      <div className="flex items-center gap-4 max-w-sm mx-auto mb-14">
+        <div className="flex-1 h-px bg-white/20"></div>
+        <span className="text-[10px] text-white/40 uppercase tracking-[0.3em] font-normal whitespace-nowrap">También participan</span>
+        <div className="flex-1 h-px bg-white/20"></div>
       </div>
 
-      {/* Resto de empresas */}
-      <div className="flex flex-wrap justify-center items-center gap-14 md:gap-24">
+      {/* Resto de empresas — grid uniforme */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 items-center justify-items-center">
         {[
-          { name: 'BTL', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775938609/cq5dam.web.320.320_xhmhy4.png' },
-          { name: 'Teletón', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775928960/teleton-blanco-horizontal_yuj3em.svg' },
-          { name: 'Kinesix XR', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772717804/logo-kinesix-xr_qsqg2k.webp' },
-          { name: 'Clínica MEDS', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772919726/meds_fifqeh.jpg', isLarge: true }
+          { name: 'GAES Amplifon', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775938609/cq5dam.web.320.320_xhmhy4.png', imgClass: 'h-12 md:h-14' },
+          { name: 'Teletón', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1775928960/teleton-blanco-horizontal_yuj3em.svg', imgClass: 'w-40 md:w-52' },
+          { name: 'Kinesix XR', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772717804/logo-kinesix-xr_qsqg2k.webp', imgClass: 'h-10 md:h-14' },
+          { name: 'Clínica MEDS', url: 'https://res.cloudinary.com/dfvfy8tqk/image/upload/v1772919726/meds_fifqeh.jpg', imgClass: 'h-14 md:h-18' }
         ].map((company, idx) => (
-          <div key={idx} className={`flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-400 opacity-50 hover:opacity-100 cursor-pointer ${company.isLarge ? 'h-24 md:h-32' : 'h-12 md:h-16'}`}>
+          <div key={idx} className="flex items-center justify-center opacity-60 hover:opacity-100 transition-all duration-400 cursor-pointer py-2">
             <img
               src={company.url}
               alt={company.name}
-              className={`max-h-full object-contain ${company.isLarge ? 'max-w-[320px] md:max-w-[440px] mix-blend-multiply' : 'max-w-[160px] md:max-w-[220px]'}`}
+              className={`object-contain ${company.imgClass}`}
               referrerPolicy="no-referrer"
             />
           </div>
@@ -1290,7 +1288,7 @@ const Footer = () => (
       <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
         {/* Column 1: Universidad */}
         <div>
-          <h3 className="text-[#C5A059] font-semibold text-sm uppercase tracking-wider mb-4">Universidad</h3>
+          <h3 className="text-[#C5A059] font-normal text-sm uppercase tracking-wider mb-4">Universidad</h3>
           <ul className="space-y-2">
             <li><a href="https://www.uss.cl/institucion/historia/" className="text-white/70 hover:text-white text-sm transition-colors">Historia</a></li>
             <li><a href="https://www.uss.cl/institucion/conocenos-uss/" className="text-white/70 hover:text-white text-sm transition-colors">Misión, Visión, Valores</a></li>
@@ -1302,7 +1300,7 @@ const Footer = () => (
 
         {/* Column 2: Estudia en USS */}
         <div>
-          <h3 className="text-[#C5A059] font-semibold text-sm uppercase tracking-wider mb-4">Estudia en USS</h3>
+          <h3 className="text-[#C5A059] font-normal text-sm uppercase tracking-wider mb-4">Estudia en USS</h3>
           <ul className="space-y-2">
             <li><a href="https://admision.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Pregrado</a></li>
             <li><a href="https://advance.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Advance</a></li>
@@ -1314,19 +1312,19 @@ const Footer = () => (
 
         {/* Column 3: Servicios */}
         <div>
-          <h3 className="text-[#C5A059] font-semibold text-sm uppercase tracking-wider mb-4">Servicios</h3>
+          <h3 className="text-[#C5A059] font-normal text-sm uppercase tracking-wider mb-4">Servicios</h3>
           <ul className="space-y-2">
             <li><a href="https://reclutamiento.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Sé parte de USS</a></li>
             <li><a href="https://portalempleo.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Portal empleo</a></li>
             <li><a href="https://www.uss.cl/workuss" className="text-white/70 hover:text-white text-sm transition-colors">Work USS</a></li>
             <li><a href="https://ciudaddeportiva.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Club Deportivo</a></li>
-            <li><a href="https://uss.blackboard.com/" className="text-[#C5A059] hover:text-white text-sm font-medium transition-colors">Blackboard</a></li>
+            <li><a href="https://uss.blackboard.com/" className="text-[#C5A059] hover:text-white text-sm font-normal transition-colors">Blackboard</a></li>
           </ul>
         </div>
 
         {/* Column 4: Comunidad */}
         <div>
-          <h3 className="text-[#C5A059] font-semibold text-sm uppercase tracking-wider mb-4">Comunidad</h3>
+          <h3 className="text-[#C5A059] font-normal text-sm uppercase tracking-wider mb-4">Comunidad</h3>
           <ul className="space-y-2">
             <li><a href="https://preuniversitario.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Preuniversitario</a></li>
             <li><a href="https://orienta.uss.cl/" className="text-white/70 hover:text-white text-sm transition-colors">Orienta USS</a></li>
@@ -1336,7 +1334,7 @@ const Footer = () => (
 
         {/* Column 5: Contacto */}
         <div>
-          <h3 className="text-[#C5A059] font-semibold text-sm uppercase tracking-wider mb-4">Contáctanos</h3>
+          <h3 className="text-[#C5A059] font-normal text-sm uppercase tracking-wider mb-4">Contáctanos</h3>
           <a href="mailto:callcenter@uss.cl" className="text-white/70 hover:text-white text-sm flex items-center gap-2 mb-2">
             <img src="https://cdn.uss.cl/content/uploads/2024/11/28143454/correo.png" className="w-4 h-4" alt="email" />
             callcenter@uss.cl
